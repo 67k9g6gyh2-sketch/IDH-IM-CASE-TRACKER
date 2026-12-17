@@ -62,7 +62,7 @@ const TONE: Record<Tone, string> = {
 };
 
 export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: React.ReactNode }) {
-  return <span className={cx('inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold', TONE[tone])}>{children}</span>;
+  return <span className={cx('inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold', TONE[tone])}>{children}</span>;
 }
 
 export function BandChip({ band, children }: { band: Band; children?: React.ReactNode }) {
