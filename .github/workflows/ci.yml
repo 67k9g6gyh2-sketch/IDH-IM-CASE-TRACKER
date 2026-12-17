@@ -32,16 +32,12 @@ jobs:
         with:
           node-version: 22
 
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-
       - name: Start local Supabase (applies migrations and the Annex A seed)
         run: |
           mkdir -p ci-logs
           # keys are printed by `supabase start`; keep them out of the published log
-          supabase start 2>&1 | sed -E 's/eyJ[A-Za-z0-9._-]+/[redacted]/g; s/(sb_[a-z]+_)[A-Za-z0-9_-]+/\1[redacted]/g; s/([Kk]ey[^|:=]*[|:=][[:space:]]*)[^[:space:]|]+/\1[redacted]/g' > ci-logs/supabase-start.log
-          supabase status -o env > /tmp/supabase.env
+          npx --yes supabase@2 start 2>&1 | sed -E 's/eyJ[A-Za-z0-9._-]+/[redacted]/g; s/(sb_[a-z]+_)[A-Za-z0-9_-]+/\1[redacted]/g; s/([Kk]ey[^|:=]*[|:=][[:space:]]*)[^[:space:]|]+/\1[redacted]/g' > ci-logs/supabase-start.log
+          npx --yes supabase@2 status -o env > /tmp/supabase.env
           set -a; source /tmp/supabase.env; set +a
           echo "NEXT_PUBLIC_SUPABASE_URL=${API_URL}" >> "$GITHUB_ENV"
           echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}" >> "$GITHUB_ENV"
