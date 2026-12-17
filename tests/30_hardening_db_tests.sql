@@ -4,11 +4,11 @@
 set client_min_messages = notice;
 reset role;
 
-select t_ok(not exists (
-          select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-          where n.nspname = 'public' and p.proname not in ('t_ok', 't_as', 'item', 'grp_count')
-            and has_function_privilege('anon', p.oid, 'execute')),
-        'H01 no public-schema function is executable without signing in');
+select t_ok(bad is null, 'H01 no public-schema function is executable without signing in' || coalesce(' (still open: ' || bad || ')', ''))
+from (select string_agg(p.oid::regprocedure::text, ', ') as bad
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.proname not in ('t_ok', 't_as', 'item', 'grp_count')
+        and has_function_privilege('anon', p.oid, 'execute')) x;
 
 select t_ok(not exists (
           select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -26,12 +26,12 @@ select t_ok((select bool_and(has_function_privilege('authenticated', p.oid, 'exe
                                  'review_link', 'review_procedure', 'review_interpretation')),
         'H03 signed-in users keep the functions the app and the access policies call');
 
-select t_ok(not exists (
-          select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-          where n.nspname = 'public' and p.prokind = 'f' and p.proname not in ('t_ok', 't_as', 'item', 'grp_count')
-            and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
-            and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')),
-        'H04 every public-schema function has a fixed search_path');
+select t_ok(bad is null, 'H04 every public-schema function has a fixed search_path' || coalesce(' (missing: ' || bad || ')', ''))
+from (select string_agg(p.oid::regprocedure::text, ', ') as bad
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.prokind = 'f' and p.proname not in ('t_ok', 't_as', 'item', 'grp_count')
+        and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
+        and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) c where c like 'search_path=%')) x;
 
 -- triggers still fire for a signed-in resident after the revokes (check_item_channel, check_same_resident, audit_row)
 create temp table h_ids(v uuid);
