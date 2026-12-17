@@ -51,6 +51,8 @@ enable_anonymous_sign_ins = false
 minimum_password_length = 10
 
 [auth.email]
-enable_signup = false
+# Keeps the email/password provider ON. Public self-sign-up is blocked by [auth] enable_signup = false above;
+# accounts are created only by invitation.
+enable_signup = true
 double_confirm_changes = true
 enable_confirmations = false

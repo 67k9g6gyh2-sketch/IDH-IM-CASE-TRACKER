@@ -61,7 +61,8 @@ Everyone else is invited from **Settings → Accounts and roles** inside the app
 
 1. Create a Supabase project (region and data-protection arrangements approved by the hospital), then
    `supabase link --project-ref <ref>` and `supabase db push`, then run `supabase/seed/seed_annex_a_2026.sql`.
-2. In Supabase Auth settings: disable public sign-ups; set Site URL to the app address; add
+2. In Supabase Auth settings: turn off "Allow new users to sign up" but keep the Email provider enabled (turning the
+   provider off also blocks sign-in); set Site URL to the app address; add
    `<app>/auth/confirm` to redirect URLs; edit the **Invite** and **Reset password** email templates so the link is
    `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/set-password`
    (use `type=recovery` in the reset template).
