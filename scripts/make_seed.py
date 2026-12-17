@@ -47,6 +47,28 @@ for d in D['domains']:
 for f in D['flags']:
     L.append(f"insert into curriculum_flags(version_id, flag_code, severity, location, pages, issue, proposed_handling, needs_decision) values "
              f"({q(vid)}, {q(f['flag_id'])}, {q(f['severity'])}, {q(f['location'])}, {q(f['page'])}, {q(f['issue'])}, {q(f['proposed_handling'])}, {str(f['needs_decision']).lower()});")
+
+# Standard abbreviations as search synonyms only (alias_type 'abbreviation'); editable by the Training Officer.
+ABBREVIATIONS = {
+ 'CARD.II.01':['HTN','hypertension'], 'NEPH.II.11':['HTN','primary hypertension','essential hypertension'],
+ 'CARD.II.04':['CAD','IHD','coronary artery disease'], 'CARD.II.05':['HF','CHF','heart failure'],
+ 'CARD.IIE.04':['ADHF','acute decompensated heart failure','HF'], 'CARD.II.08.a':['IE'],
+ 'CARD.II.09.a':['AF','AFib','atrial fibrillation'], 'CARD.IIE.02':['ACS','MI','myocardial infarction'],
+ 'CARD.IIE.05':['PE'], 'PULM.II.06.a':['PE'], 'PULM.IIE.08.a':['PE'], 'CARD.IIE.08':['DVT'],
+ 'ENDO.II.01':['T1DM','type 1 diabetes'], 'ENDO.II.02':['T2DM','type 2 diabetes','diabetes mellitus'],
+ 'ENDO.IIE.01':['diabetic ketoacidosis'], 'ENDO.IIE.02':['hyperosmolar hyperglycemic state'],
+ 'GAST.II.01':['GERD','PUD'], 'GAST.IIE.02':['UGIB','LGIB','GI bleed'],
+ 'INFD.II.07':['CAP','community-acquired pneumonia'], 'PULM.II.02.a':['CAP','community-acquired pneumonia'],
+ 'INFD.II.21':['UTI'], 'INFD.II.36':['dengue'], 'INFD.II.39':['PTB','pulmonary tuberculosis'],
+ 'PULM.II.02.b':['PTB','pulmonary tuberculosis'], 'NEPH.II.10.a':['CKD'], 'NEPH.II.10.b':['ESRD','ESKD','CKD stage 5'],
+ 'NEUR.II.01':['CVA','stroke','cerebral infarct'], 'NEUR.II.02':['ICH'], 'NEUR.IIE.01':['acute stroke','CVA'],
+ 'PULM.II.04.a':['ARF'], 'RHEU.II.01':['SLE','lupus'], 'RHEU.II.02':['RA'], 'HEMA.II.01':['IDA'], 'INFD.IIE.01':['sepsis'],
+}
+known_items = {it['code'] for d in D['domains'] for s in d['sections'] for t in s['tables'] for g in t['groups'] for it in g['items']}
+for code, als in ABBREVIATIONS.items():
+    assert code in known_items, code
+    for a in als:
+        L.append(f"insert into competency_aliases(item_id, alias, alias_type) values ({q(U('item', c['code'], code))}, {q(a)}, 'abbreviation') on conflict do nothing;")
 # proposed defaults (all unapproved until the Training Officer signs them off)
 L += [
  "insert into institutional_policies(key, value, description) values",
@@ -68,6 +90,7 @@ L += [
  "insert into assessment_categories(label, ordinal) values ('Not yet assessed',1),('Requires further exposure',2),('Requires direct supervision',3),"
  "('Developing proficiency',4),('Demonstrated proficiency in the assessed activity',5);",
  "insert into age_groups(label, ordinal) values ('18–39',1),('40–59',2),('60–79',3),('80 and above',4);",
+ "select rebuild_catalog_diagnosis_terms(id) from curriculum_versions where code = 'PCP-ANNEX-A-2026';",
  'commit;']
 open(out, 'w').write('\n'.join(L) + '\n')
 print(len(L), 'lines')

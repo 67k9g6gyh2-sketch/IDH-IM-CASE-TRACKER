@@ -27,7 +27,8 @@ insert into auth.users(id, email) values
  ('00000000-0000-4000-8000-00000000000c','demo.consultant.c@example.test'),
  ('00000000-0000-4000-8000-00000000000d','demo.training.officer@example.test'),
  ('00000000-0000-4000-8000-00000000000e','demo.chair@example.test');
-insert into profiles(id, full_name, email) select id, initcap(replace(split_part(email,'@',1),'.',' ')), email from auth.users;
+insert into profiles(id, full_name, email) select id, initcap(replace(split_part(email,'@',1),'.',' ')), email from auth.users
+  on conflict (id) do update set full_name = excluded.full_name;
 insert into user_roles(user_id, role) values
  ('00000000-0000-4000-8000-00000000000a','resident'),('00000000-0000-4000-8000-00000000000b','resident'),
  ('00000000-0000-4000-8000-00000000000c','consultant'),('00000000-0000-4000-8000-00000000000d','training_officer'),
