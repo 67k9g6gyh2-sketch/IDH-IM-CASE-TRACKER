@@ -27,7 +27,7 @@ export function InviteForm({
   const toggle = (r: string, on: boolean) => setRoles((cur) => (on ? [...cur, r] : cur.filter((x) => x !== r)));
   return (
     <form action={formAction} className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="full_name" className={field.label}>Full name</label>
           <input id="full_name" name="full_name" required className={field.input} />
@@ -49,7 +49,7 @@ export function InviteForm({
         </div>
       </fieldset>
       {roles.includes('resident') ? (
-        <div className="grid gap-3 rounded-lg border border-line p-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 rounded-lg border border-line p-3 sm:grid-cols-3">
           <div>
             <label htmlFor="cohort" className={field.label}>Cohort</label>
             <input id="cohort" name="cohort" placeholder="e.g. Batch 2026" required className={field.input} />
@@ -69,7 +69,7 @@ export function InviteForm({
         </div>
       ) : null}
       {roles.includes('consultant') ? (
-        <div className="grid gap-3 rounded-lg border border-line p-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 rounded-lg border border-line p-3 sm:grid-cols-2">
           <div>
             <label htmlFor="subspecialty_id" className={field.label}>Subspecialty</label>
             <select id="subspecialty_id" name="subspecialty_id" className={field.input}>

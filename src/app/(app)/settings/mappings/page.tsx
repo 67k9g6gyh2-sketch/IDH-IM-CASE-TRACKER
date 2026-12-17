@@ -55,7 +55,7 @@ export default async function MappingsPage({ searchParams }: { searchParams: Pro
         subtitle={`${totals.count ?? 0} active mappings · ${pendingTotals.count ?? 0} awaiting approval. Residents see suggestions unticked either way.`}
       />
       {sp.error ? <Notice tone="bad">{sp.error === 'exists' ? 'That diagnosis term already exists.' : 'Enter a diagnosis label.'}</Notice> : null}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="space-y-4">
           <Card title="Find a diagnosis">
             <form className="flex gap-2" action="/settings/mappings">

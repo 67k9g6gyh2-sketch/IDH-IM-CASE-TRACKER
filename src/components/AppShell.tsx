@@ -16,10 +16,11 @@ function isActive(pathname: string, href: string) {
 }
 
 function addTarget(pathname: string): { href: string; label: string } | null {
+  // Never float over a form that is already open.
+  if (pathname.endsWith('/new') || pathname.endsWith('/edit') || pathname.startsWith('/settings') || pathname.startsWith('/admin')) return null;
   if (pathname.startsWith('/procedures')) return { href: '/procedures/new', label: 'Log procedure' };
   if (pathname.startsWith('/diagnostics')) return { href: '/diagnostics/new', label: 'Log test reading' };
-  if (pathname.startsWith('/conferences')) return null; // Phase 2
-  if (pathname.endsWith('/new') || pathname.endsWith('/edit')) return null;
+  if (pathname.startsWith('/conferences') || pathname.startsWith('/calendar')) return null; // Phase 2
   return { href: '/cases/new', label: 'Log new case' };
 }
 
@@ -94,7 +95,7 @@ export function AppShell({
           </div>
         ) : null}
 
-        <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-5 lg:px-8 lg:pb-10">{children}</main>
+        <main className="mx-auto w-full min-w-0 max-w-5xl px-4 pb-28 pt-5 lg:px-8 lg:pb-10">{children}</main>
 
         {/* Floating add button (contextual) */}
         {add ? (
@@ -123,7 +124,7 @@ export function AppShell({
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={cx('flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold', active ? 'text-accent' : 'text-muted')}
+                className={cx('flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[10.5px] font-semibold leading-tight tracking-tight', active ? 'text-accent' : 'text-muted')}
               >
                 <Icon />
                 {item.label}

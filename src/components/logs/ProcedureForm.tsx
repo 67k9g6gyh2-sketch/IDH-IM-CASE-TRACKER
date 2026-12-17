@@ -134,7 +134,7 @@ export function ProcedureForm({
         <label htmlFor="ind" className={field.label}>Indication</label>
         <input id="ind" value={indication} onChange={(e) => setIndication(e.target.value)} maxLength={300} className={field.input} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="out" className={field.label}>Outcome</label>
           <input id="out" value={outcome} onChange={(e) => setOutcome(e.target.value)} maxLength={200} placeholder="e.g. successful, 2nd attempt" className={field.input} />

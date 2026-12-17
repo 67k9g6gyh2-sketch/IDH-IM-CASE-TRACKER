@@ -194,7 +194,7 @@ export function CaseForm({ encounterId, initial, today, consultants, ageGroups, 
           </div>
         </div>
         <p className={field.hint}>Use the department’s non-identifying code. Never a patient name, initials, birth date or hospital number.</p>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="setting" className={field.label}>Clinical setting</label>
             <select id="setting" value={setting} onChange={(e) => setSetting(e.target.value)} className={field.input} required>

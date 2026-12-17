@@ -96,6 +96,8 @@ async function main() {
     await page.getByRole('heading', { name: /Hello, Demo/ }).waitFor();
     check(true, 'Resident signs in and reaches the dashboard');
     await page.screenshot({ path: `${OUT}/02-dashboard-phone.png`, fullPage: true });
+    const overflow = async () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check((await overflow()) <= 1, 'Dashboard fits the phone screen (no sideways scrolling)');
 
     // Fast case entry (scripted; measures the app, not a person)
     const t0 = Date.now();
@@ -137,7 +139,7 @@ async function main() {
     // Procedure from the case
     await page.getByRole('link', { name: 'Add procedure' }).click();
     await page.getByRole('heading', { name: 'Log procedure' }).waitFor();
-    await page.getByLabel('Procedure').selectOption({ label: 'Endotracheal intubation (emergency setting)' });
+    await page.getByLabel('Procedure', { exact: true }).selectOption({ label: 'Endotracheal intubation (emergency setting)' });
     await page.getByRole('radio', { name: 'Assisted' }).click();
     await page.getByLabel('Supervising consultant').selectOption({ label: 'Demo Consultant E2E' });
     await page.screenshot({ path: `${OUT}/05-procedure-form-phone.png`, fullPage: true });
@@ -180,6 +182,9 @@ async function main() {
     await page.goto(`${APP}/competencies?show=unmet&domain=PULM`);
     await page.getByRole('heading', { name: 'Competency gaps' }).waitFor();
     await page.screenshot({ path: `${OUT}/07-competencies-phone.png`, fullPage: true });
+    check((await overflow()) <= 1, 'Competency gaps page fits the phone screen');
+    await page.goto(`${APP}/procedures/new`);
+    check((await page.getByRole('link', { name: 'Log procedure' }).count()) === 0, 'No floating add button covers an open form');
     check(consoleErrors.length === 0, `No browser errors on the resident pages${consoleErrors.length ? ': ' + consoleErrors.join(' | ') : ''}`);
 
     // ── database state ─────────────────────────────────────────────────────

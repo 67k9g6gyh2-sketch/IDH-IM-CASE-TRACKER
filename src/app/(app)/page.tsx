@@ -100,7 +100,7 @@ async function ResidentDashboard({ ctx }: { ctx: AppContext }) {
         Numerical exposure counts consultant-verified cases against Annex A recommended minimums. It is not a measure of competence or readiness to graduate.
       </p>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card title="Subspecialty progress" action={<Link href="/competencies" className="text-sm font-semibold text-accent">All targets</Link>}>
           <ul className="space-y-2.5">
             {domainRows.map((r) => {
