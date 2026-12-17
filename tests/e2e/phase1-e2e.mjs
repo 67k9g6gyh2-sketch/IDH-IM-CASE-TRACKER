@@ -204,10 +204,12 @@ async function main() {
     // ── consultant sees the entries naming them ───────────────────────────
     const desk = await browser.newContext({ viewport: { width: 1280, height: 860 }, colorScheme: 'light' });
     const cpage = await desk.newPage();
+    openPages.push(cpage);
     await signIn(cpage, 'demo.consultant.e2e@example.test');
     await cpage.getByText('Entries naming you as reviewer').waitFor();
     const statText = await cpage.locator('section').filter({ hasText: 'Entries naming you as reviewer' }).innerText();
-    check(/Cases\s*1/.test(statText) && /Procedures\s*1/.test(statText) && /Test readings\s*1/.test(statText), 'Consultant dashboard counts 1 case, 1 procedure, 1 reading to review');
+    console.log('consultant card:', statText.replace(/\s+/g, ' '));
+    check(/cases\s*1\b/i.test(statText) && /procedures\s*1\b/i.test(statText) && /test readings\s*1\b/i.test(statText), 'Consultant dashboard counts 1 case, 1 procedure, 1 reading to review');
     await cpage.screenshot({ path: `${OUT}/08-consultant-desktop.png`, fullPage: true });
     const blocked = await cpage.goto(`${APP}/cases/new`);
     await cpage.getByText('Only residents log cases').waitFor();
@@ -216,6 +218,7 @@ async function main() {
     // ── desktop and dark mode views of the resident dashboard ─────────────
     const dark = await browser.newContext({ viewport: { width: 1280, height: 860 }, colorScheme: 'dark' });
     const dpage = await dark.newPage();
+    openPages.push(dpage);
     await signIn(dpage, 'demo.resident.e2e@example.test');
     await dpage.getByRole('heading', { name: /Hello, Demo/ }).waitFor();
     await dpage.screenshot({ path: `${OUT}/09-dashboard-desktop-dark.png`, fullPage: true });
