@@ -1,0 +1,29 @@
+NOTICE:  PASS: T01 all 15 Annex A domains are present
+NOTICE:  PASS: T02 678 target groups, 675 numeric, minimums sum to 3509 (matches PDF tally)
+NOTICE:  PASS: T02 shared target: infectious pulmonary diseases = one group of 30 with 3 members
+NOTICE:  PASS: T05 replayed submission refused (same client_request_id)
+NOTICE:  PASS: Channel check: a procedure item cannot be claimed as an encounter link
+NOTICE:  PASS: T07 pending activity shows as pending (1) and adds 0 to verified totals
+NOTICE:  PASS: Residents cannot validate their own activities
+NOTICE:  PASS: Status cannot be set by direct UPDATE (column privileges)
+NOTICE:  PASS: T09 resident B cannot read resident A's encounters, links, procedures, interpretations or episodes
+NOTICE:  PASS: T09 resident B cannot create records in resident A's name
+NOTICE:  PASS: T06 ABG interpretation verified (counts 1) while returned intubation counts 0
+NOTICE:  PASS: T03 pneumonia + pulmonary TB in one encounter add 1, not 2, to the shared target of 30
+NOTICE:  PASS: T04 one encounter counts once toward each of 5 distinct targets
+NOTICE:  PASS: Encounter status rolls up to verified when all its links are verified
+NOTICE:  PASS: T05 possible duplicate flagged for review (not merged or deleted)
+NOTICE:  PASS: T05 verified follow-up of the same episode does not raise the count (policy: distinct episode)
+NOTICE:  PASS: T17 corrected record keeps its revision history (audit rows + 2 review events)
+NOTICE:  PASS: Assisted intubation is verified but does not meet the proposed "performed under direct supervision" minimum
+NOTICE:  PASS: T08 promotion to YL II keeps history, the YL I tag on old encounters and cumulative counts
+NOTICE:  PASS: T19 N/A and blank targets are excluded from the completion average (675 numeric, 3 qualitative)
+NOTICE:  PASS: Overall completion = mean of capped per-target ratios (recomputed independently)
+NOTICE:  PASS: T10 one conference = one official record (duplicate conference code refused)
+NOTICE:  PASS: T11–T12 multiple participants; moderator and two reactors stored as separate rows
+NOTICE:  PASS: T13 assigned reactor recorded as absent: assignment and attendance are separate
+NOTICE:  PASS: T15 presenting the case at conference adds no clinical encounter credit
+NOTICE:  PASS: T14 & T16 resident sees 1 presentation, 1/1 expected attended; the cancelled conference is excluded
+NOTICE:  PASS: Chairman reads departmental aggregates but no individual clinical rows
+NOTICE:  PASS: Active curriculum targets cannot be edited in place (new version required)
+ALL DATABASE TESTS PASSED
