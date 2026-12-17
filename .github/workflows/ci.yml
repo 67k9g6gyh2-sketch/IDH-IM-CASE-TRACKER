@@ -39,7 +39,8 @@ jobs:
       - name: Start local Supabase (applies migrations and the Annex A seed)
         run: |
           mkdir -p ci-logs
-          supabase start 2>&1 | tee ci-logs/supabase-start.log
+          # keys are printed by `supabase start`; keep them out of the published log
+          supabase start 2>&1 | sed -E 's/eyJ[A-Za-z0-9._-]+/[redacted]/g; s/(sb_[a-z]+_)[A-Za-z0-9_-]+/\1[redacted]/g; s/([Kk]ey[^|:=]*[|:=][[:space:]]*)[^[:space:]|]+/\1[redacted]/g' > ci-logs/supabase-start.log
           supabase status -o env > /tmp/supabase.env
           set -a; source /tmp/supabase.env; set +a
           echo "NEXT_PUBLIC_SUPABASE_URL=${API_URL}" >> "$GITHUB_ENV"
@@ -54,11 +55,17 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund 2>&1 | tee ci-logs/npm-install.log
 
+      - name: Type check (lists every error)
+        id: typecheck
+        continue-on-error: true
+        run: npx tsc --noEmit --pretty false 2>&1 | tee ci-logs/typecheck.log
+
       - name: Build
         run: npm run build 2>&1 | tee ci-logs/build.log
 
-      - name: Type check
-        run: npx tsc --noEmit 2>&1 | tee ci-logs/typecheck.log
+      - name: Fail if the type check failed
+        if: steps.typecheck.outcome == 'failure'
+        run: exit 1
 
       - name: End-to-end test (phone and desktop, real browser)
         run: |
@@ -84,6 +91,8 @@ jobs:
           mkdir -p "$dest"
           cp -r ci-logs "$dest/" 2>/dev/null || true
           cp -r e2e-output "$dest/" 2>/dev/null || true
+          # belt and braces: strip anything that looks like a token before publishing
+          find "$dest" -name '*.log' -exec sed -i -E 's/eyJ[A-Za-z0-9._-]+/[redacted]/g; s/(sb_[a-z]+_)[A-Za-z0-9_-]+/\1[redacted]/g' {} +
           echo "run ${GITHUB_RUN_NUMBER} · commit ${GITHUB_SHA} · ${{ job.status }}" > "$dest/RUN.txt"
           cd /tmp/ci-results
           git init -q && git checkout -q -b ci-results
