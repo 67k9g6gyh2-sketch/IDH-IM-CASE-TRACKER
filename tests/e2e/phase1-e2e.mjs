@@ -44,7 +44,13 @@ async function signIn(page, email) {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.waitForURL(`${APP}/`);
+  try {
+    await page.waitForURL(`${APP}/`, { timeout: 20000 });
+  } catch (e) {
+    console.log('sign-in did not reach the dashboard; now at', page.url());
+    console.log((await page.locator('body').innerText()).slice(0, 1500));
+    throw e;
+  }
 }
 
 async function main() {
@@ -62,11 +68,22 @@ async function main() {
   await must(admin.from('year_level_history').insert({ resident_id: resident.id, year_level: 1, start_date: daysAgo(200) }), 'history');
   await must(admin.from('consultants').insert({ user_id: consultantUser, full_name: 'Demo Consultant E2E' }), 'consultant');
 
+  // Preflight through the API (separates sign-in and database problems from screen problems)
+  const anonClient = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  const signed = await anonClient.auth.signInWithPassword({ email: 'demo.resident.e2e@example.test', password: PASSWORD });
+  console.log('preflight sign-in:', signed.error ? signed.error.message : 'ok');
+  const ctxCall = await anonClient.rpc('my_context');
+  console.log('preflight my_context:', ctxCall.error ? JSON.stringify(ctxCall.error) : JSON.stringify(ctxCall.data).slice(0, 400));
+  check(!signed.error && !ctxCall.error && ctxCall.data?.resident?.year_level === 1, 'API sign-in works and my_context returns the resident');
+
   const browser = await chromium.launch();
+  const openPages = [];
   try {
     // ── resident on a phone ────────────────────────────────────────────────
     const phone = await browser.newContext({ ...devices['iPhone 13'], colorScheme: 'light' });
     const page = await phone.newPage();
+    openPages.push(page);
+    page.on('console', (m) => { if (m.type() === 'error') console.log('browser console error:', m.text()); });
     const consoleErrors = [];
     page.on('pageerror', (e) => consoleErrors.push(String(e)));
 
@@ -199,6 +216,14 @@ async function main() {
     await dpage.screenshot({ path: `${OUT}/09-dashboard-desktop-dark.png`, fullPage: true });
     await dpage.goto(caseUrl);
     await dpage.screenshot({ path: `${OUT}/10-case-desktop-dark.png`, fullPage: true });
+  } catch (e) {
+    for (const [i, p] of openPages.entries()) {
+      try {
+        console.log(`failure page ${i}: ${p.url()}`);
+        await p.screenshot({ path: `${OUT}/failure-${i}.png`, fullPage: true });
+      } catch {}
+    }
+    throw e;
   } finally {
     await browser.close();
     writeFileSync(`${OUT}/results.json`, JSON.stringify({ results, timings }, null, 2));
