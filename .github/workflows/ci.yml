@@ -1,0 +1,92 @@
+name: CI
+
+# Every push builds the app, runs the database tests and drives the app end to end in a real browser
+# against a local Supabase stack. Results (logs, screenshots) are copied to the `ci-results` branch.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # only to publish results to the ci-results branch
+    env:
+      APP_URL: http://localhost:3000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local Supabase (applies migrations and the Annex A seed)
+        run: |
+          mkdir -p ci-logs
+          supabase start 2>&1 | tee ci-logs/supabase-start.log
+          supabase status -o env > /tmp/supabase.env
+          set -a; source /tmp/supabase.env; set +a
+          echo "NEXT_PUBLIC_SUPABASE_URL=${API_URL}" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}" >> "$GITHUB_ENV"
+          echo "SUPABASE_SERVICE_ROLE_KEY=${SERVICE_ROLE_KEY:-$SECRET_KEY}" >> "$GITHUB_ENV"
+
+      - name: Database tests (separate throwaway database on the same server)
+        env:
+          PGPASSWORD: postgres
+        run: tests/run_local.sh -h 127.0.0.1 -p 54322 -U postgres 2>&1 | tee ci-logs/db-tests.log
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund 2>&1 | tee ci-logs/npm-install.log
+
+      - name: Build
+        run: npm run build 2>&1 | tee ci-logs/build.log
+
+      - name: Type check
+        run: npx tsc --noEmit 2>&1 | tee ci-logs/typecheck.log
+
+      - name: End-to-end test (phone and desktop, real browser)
+        run: |
+          npx playwright install --with-deps chromium > ci-logs/playwright-install.log 2>&1
+          npm start > ci-logs/next-start.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null "$APP_URL/login" && break; sleep 1; done
+          node tests/e2e/phase1-e2e.mjs 2>&1 | tee ci-logs/e2e.log
+
+      - name: Summarize failures as annotations
+        if: failure()
+        run: |
+          for f in ci-logs/*.log; do
+            if grep -qiE 'error|fail' "$f"; then
+              msg=$(grep -iE 'error|fail' "$f" | grep -v 'error_' | tail -15 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+              echo "::error title=$(basename "$f")::${msg}"
+            fi
+          done
+
+      - name: Publish logs and screenshots to the ci-results branch
+        if: always()
+        run: |
+          dest=/tmp/ci-results/${GITHUB_REF_NAME//\//-}
+          mkdir -p "$dest"
+          cp -r ci-logs "$dest/" 2>/dev/null || true
+          cp -r e2e-output "$dest/" 2>/dev/null || true
+          echo "run ${GITHUB_RUN_NUMBER} · commit ${GITHUB_SHA} · ${{ job.status }}" > "$dest/RUN.txt"
+          cd /tmp/ci-results
+          git init -q && git checkout -q -b ci-results
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -qm "CI results: ${GITHUB_REF_NAME} run ${GITHUB_RUN_NUMBER}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:ci-results

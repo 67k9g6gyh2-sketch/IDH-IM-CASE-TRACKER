@@ -4,6 +4,9 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
+.next/
+out/
+*.tsbuildinfo
 .DS_Store
 /work/
 *.pdf

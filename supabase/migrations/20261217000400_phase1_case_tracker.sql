@@ -384,3 +384,9 @@ insert into system_settings(key, value) values
  ('app_timezone', '"Asia/Manila"'),
  ('resident_roles', '["Admitting resident","Ward resident on service","ER resident","ICU resident","Outpatient clinic resident","Referral / consulting resident","Other"]')
 on conflict (key) do nothing;
+
+-- Supabase grants new objects to the signed-out (anon) role by default. Signed-out visitors get nothing here.
+revoke execute on all functions in schema public from anon;
+revoke all on v_item_catalog, v_verified_credit, v_pending_claims from anon;
+alter default privileges in schema public revoke execute on functions from anon;
+alter default privileges in schema public revoke all on tables from anon;
