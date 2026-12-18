@@ -1,6 +1,8 @@
 'use client';
 import { useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { caseHref } from '@/lib/base-path';
+import { refreshData } from '@/lib/use-load';
 import type { ActionResult } from '@/lib/types';
 import type { ProcedureInput } from '@/lib/validation';
 import { PARTICIPATION, PROCEDURE_PARTICIPATION, type Participation } from '@/lib/labels';
@@ -71,8 +73,8 @@ export function ProcedureForm({
         reflection,
       });
       if (!r.ok) return setError(r.error);
-      router.push(encounter ? `/cases/${encounter}` : '/procedures');
-      router.refresh();
+      refreshData();
+      router.push(encounter ? caseHref(encounter) : '/procedures');
     });
   }
 

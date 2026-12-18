@@ -3,6 +3,8 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { ActionResult } from '@/lib/types';
+import { caseEditHref } from '@/lib/base-path';
+import { refreshData } from '@/lib/use-load';
 import { btn, Notice } from '../ui';
 
 export function CaseActions({
@@ -39,14 +41,14 @@ export function CaseActions({
                 setError(null);
                 const r = await submit(encounterId);
                 if (!r.ok) setError(r.error);
-                else router.refresh();
+                else refreshData();
               })
             }
           >
             {pending ? 'Submitting…' : 'Submit for review'}
           </button>
         ) : null}
-        {canEdit ? <Link href={`/cases/${encounterId}/edit`} className={btn.secondary}>Edit</Link> : null}
+        {canEdit ? <Link href={caseEditHref(encounterId)} className={btn.secondary}>Edit</Link> : null}
         {canDelete && !confirming ? (
           <button type="button" className={btn.danger} onClick={() => setConfirming(true)}>
             Delete draft
@@ -61,7 +63,8 @@ export function CaseActions({
               onClick={() =>
                 start(async () => {
                   const r = await remove(encounterId);
-                  if (r && !r.ok) setError(r.error);
+                  if (!r.ok) setError(r.error);
+                  else router.replace('/cases');
                 })
               }
             >

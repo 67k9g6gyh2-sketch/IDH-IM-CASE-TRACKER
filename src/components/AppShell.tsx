@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ICONS, IconPlus, type IconName } from './icons';
 import { cx } from './ui';
+import { asset } from '@/lib/base-path';
 
 export interface NavItem {
   href: string;
@@ -39,7 +40,8 @@ export function AppShell({
   banner?: string | null;
   children: React.ReactNode;
 }) {
-  const pathname = usePathname() ?? '/';
+  // Static export adds a trailing slash to every address; compare without it.
+  const pathname = (usePathname() ?? '/').replace(/(.)\/$/, '$1');
   const add = canLog ? addTarget(pathname) : null;
 
   return (
@@ -48,7 +50,7 @@ export function AppShell({
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-surface lg:flex">
         <Link href="/" className="flex items-center gap-2 px-5 py-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/icon-192.png" alt="" width={32} height={32} className="rounded-lg" />
+          <img src={asset('/icons/icon-192.png')} alt="" width={32} height={32} className="rounded-lg" />
           <span className="text-sm font-bold leading-tight text-ink">IDH IM<br />Case Tracker</span>
         </Link>
         <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label="Main">
@@ -83,7 +85,7 @@ export function AppShell({
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-surface/95 px-4 py-2.5 backdrop-blur lg:hidden">
           <Link href="/" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/icon-192.png" alt="" width={28} height={28} className="rounded-md" />
+            <img src={asset('/icons/icon-192.png')} alt="" width={28} height={28} className="rounded-md" />
             <span className="text-sm font-bold text-ink">IDH IM Case Tracker</span>
           </Link>
           <span className="truncate pl-3 text-xs text-muted">{user.detail}</span>

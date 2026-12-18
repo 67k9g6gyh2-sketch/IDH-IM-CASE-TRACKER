@@ -22,8 +22,7 @@ jobs:
     permissions:
       contents: write # only to publish results to the ci-results branch
     env:
-      APP_URL: http://localhost:3000
-      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      APP_URL: http://127.0.0.1:3000
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
@@ -66,8 +65,9 @@ jobs:
       - name: End-to-end test (phone and desktop, real browser)
         run: |
           npx playwright install --with-deps chromium > ci-logs/playwright-install.log 2>&1
-          npm start > ci-logs/next-start.log 2>&1 &
-          for i in $(seq 1 60); do curl -sf -o /dev/null "$APP_URL/login" && break; sleep 1; done
+          # the build is a static site: serve the out/ folder the way GitHub Pages would
+          (cd out && python3 -m http.server 3000 --bind 127.0.0.1 > ../ci-logs/static-server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf -o /dev/null "$APP_URL/login/" && break; sleep 1; done
           node tests/e2e/phase1-e2e.mjs 2>&1 | tee ci-logs/e2e.log
 
       - name: Summarize failures as annotations
@@ -95,3 +95,40 @@ jobs:
           git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
           git add -A && git commit -qm "CI results: ${GITHUB_REF_NAME} run ${GITHUB_RUN_NUMBER}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:ci-results
+
+  # Publishes the static site to GitHub Pages (the gh-pages branch) after every green run on main.
+  pages:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to push the built site to gh-pages
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      # Hosted Supabase project (Singapore). The URL and anon key are public by design: they are in every copy of the
+      # page anyway, and grant nothing without a signed-in user; row-level security protects the data.
+      NEXT_PUBLIC_SUPABASE_URL: https://yvzznnxjtssuwkplhjbf.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2enpubnhqdHNzdXdrcGxoamJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NzE1NzYsImV4cCI6MjExMzA0NzU3Nn0.gvK_ZOK1EK9iZh2xBUdxlPXS_I91jSAYthSB64ZgUSk
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the static site for GitHub Pages
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test -f out/index.html && test -f out/login/index.html
+
+      - name: Publish to the gh-pages branch
+        run: |
+          cd out
+          touch .nojekyll   # serve the _next/ folder as-is
+          git init -q -b gh-pages
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -qm "Deploy ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:gh-pages

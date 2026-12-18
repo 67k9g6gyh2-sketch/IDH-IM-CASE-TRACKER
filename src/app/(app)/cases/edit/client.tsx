@@ -1,22 +1,40 @@
-import { notFound, redirect } from 'next/navigation';
-import { requireContext } from '@/lib/context';
-import { loadEncounter, EDITABLE } from '@/lib/encounters';
-import { loadFormLookups } from '@/lib/form-data';
+'use client';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { EDITABLE, loadEncounter, loadFormLookups, saveCase, searchCatalog, searchDiagnoses, suggestItems } from '@/lib/api';
+import { caseHref } from '@/lib/base-path';
+import { useLoad } from '@/lib/use-load';
 import { TABLE_KIND_LABEL, todayInManila, type Participation } from '@/lib/labels';
+import { useAppContext } from '@/components/AuthGate';
+import { Loaded } from '@/components/Loading';
 import { CaseForm } from '@/components/case/CaseForm';
-import { PageHeader } from '@/components/ui';
-import { saveCaseAction, searchCatalogAction, searchDiagnosesAction, suggestItemsAction } from '../../actions';
+import { EmptyState, PageHeader, btn } from '@/components/ui';
 
-export const metadata = { title: 'Edit case' };
-
-export default async function EditCasePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const ctx = await requireContext();
+async function loadEdit(id: string | null, residentId: string | undefined) {
   const loaded = await loadEncounter(id);
-  if (!loaded || !ctx.resident) notFound();
-  const { enc, catalog } = loaded;
-  if (enc.resident_id !== ctx.resident.id || !EDITABLE.includes(enc.status)) redirect(`/cases/${id}`);
-  const lookups = await loadFormLookups(ctx.resident.id);
+  if (!loaded || !residentId) return null;
+  return { ...loaded, lookups: await loadFormLookups(residentId) };
+}
+
+export function EditCaseView() {
+  const ctx = useAppContext();
+  const id = useSearchParams().get('id');
+  const state = useLoad(() => loadEdit(id, ctx.resident?.id), [id]);
+  return <Loaded state={state}>{(data) => <EditCase residentId={ctx.resident?.id} data={data} />}</Loaded>;
+}
+
+function EditCase({ residentId, data }: { residentId: string | undefined; data: Awaited<ReturnType<typeof loadEdit>> }) {
+  if (!data) {
+    return <EmptyState title="Case not found" action={<Link href="/cases" className={btn.secondary}>Back to cases</Link>} />;
+  }
+  const { enc, catalog, lookups } = data;
+  if (enc.resident_id !== residentId || !EDITABLE.includes(enc.status)) {
+    return (
+      <EmptyState title="This case can no longer be edited" action={<Link href={caseHref(enc.id)} className={btn.secondary}>Open the case</Link>}>
+        Only your own drafts and returned cases can be changed.
+      </EmptyState>
+    );
+  }
   const participations = enc.encounter_competency_links.map((l) => l.claimed_participation).filter(Boolean) as Participation[];
   // The case-level involvement is the most common one claimed on its items.
   const caseParticipation = participations.sort((a, b) => participations.filter((x) => x === b).length - participations.filter((x) => x === a).length)[0] ?? null;
@@ -60,7 +78,7 @@ export default async function EditCasePage({ params }: { params: Promise<{ id: s
             };
           }),
         }}
-        actions={{ searchDiagnoses: searchDiagnosesAction, searchCatalog: searchCatalogAction, suggest: suggestItemsAction, save: saveCaseAction }}
+        actions={{ searchDiagnoses, searchCatalog, suggest: suggestItems, save: saveCase }}
       />
     </div>
   );

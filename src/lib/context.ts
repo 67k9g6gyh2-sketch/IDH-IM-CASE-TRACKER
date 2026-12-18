@@ -1,7 +1,4 @@
-import 'server-only';
-import { cache } from 'react';
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { supabase } from '@/lib/supabase/browser';
 
 export type Role =
   | 'resident'
@@ -30,23 +27,22 @@ export interface AppContext {
   curriculum: { id: string; code: string; status: string } | null;
 }
 
-/** The signed-in user's profile, roles and training details (one database call per request). */
-export const getContext = cache(async (): Promise<AppContext | null> => {
-  const supabase = await createClient();
+/**
+ * The signed-in user's profile, roles and training details, or null when nobody is signed in.
+ * Throws only when the database cannot be reached, so callers can offer a retry instead of a sign-out.
+ */
+export async function loadContext(): Promise<AppContext | null> {
+  const sb = supabase();
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data, error } = await supabase.rpc('my_context');
-  if (error || !data) return null;
-  return data as AppContext;
-});
-
-/** Same as getContext, but sends signed-out or deactivated users to the sign-in page. */
-export async function requireContext(): Promise<AppContext> {
-  const ctx = await getContext();
-  if (!ctx || !ctx.is_active) redirect('/login');
-  return ctx;
+    data: { session },
+  } = await sb.auth.getSession();
+  if (!session) return null;
+  const { data, error } = await sb.rpc('my_context');
+  if (error) {
+    if (error.code === 'PGRST301' || /jwt/i.test(error.message)) return null; // expired or revoked session
+    throw new Error('The database could not be reached. Check your connection and try again.');
+  }
+  return (data as AppContext | null) ?? null;
 }
 
 export function hasRole(ctx: AppContext, ...roles: Role[]): boolean {

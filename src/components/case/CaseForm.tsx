@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import type { ActionResult, CatalogItem, DiagnosisTerm, Suggestion } from '@/lib/types';
+import { caseHref } from '@/lib/base-path';
+import { refreshData } from '@/lib/use-load';
 import type { CaseInput } from '@/lib/validation';
 import { ENCOUNTER_PARTICIPATION, PARTICIPATION, SETTINGS, SEX_OPTIONS, TABLE_KIND_LABEL, type Participation } from '@/lib/labels';
 import { CatalogSearch, ChoiceChips, DiagnosisSearch } from '../pickers';
@@ -147,8 +149,8 @@ export function CaseForm({ encounterId, initial, today, consultants, ageGroups, 
         setError(res.error);
         return;
       }
-      router.push(`/cases/${res.data?.id ?? encounterId}`);
-      router.refresh();
+      refreshData();
+      router.push(caseHref(res.data?.id ?? encounterId ?? ''));
     });
   }
 

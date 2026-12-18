@@ -1,12 +1,24 @@
 'use client';
 import { useActionState, useState } from 'react';
-import { signIn, sendPasswordReset, type AuthFormState } from './actions';
+import { useRouter } from 'next/navigation';
+import { sendPasswordReset, signIn } from '@/lib/api';
 import { btn, field, Notice } from '@/components/ui';
 
+type AuthFormState = { error?: string; message?: string };
+
 export function LoginForm({ next, linkError }: { next: string; linkError: boolean }) {
+  const router = useRouter();
   const [mode, setMode] = useState<'signin' | 'reset'>('signin');
-  const [signInState, signInAction, signingIn] = useActionState<AuthFormState, FormData>(signIn, {});
-  const [resetState, resetAction, resetting] = useActionState<AuthFormState, FormData>(sendPasswordReset, {});
+  const [signInState, signInAction, signingIn] = useActionState<AuthFormState, FormData>(async (_prev, fd) => {
+    const r = await signIn(String(fd.get('email') ?? ''), String(fd.get('password') ?? ''));
+    if (!r.ok) return { error: r.error };
+    router.replace(next);
+    return {};
+  }, {});
+  const [resetState, resetAction, resetting] = useActionState<AuthFormState, FormData>(async (_prev, fd) => {
+    const r = await sendPasswordReset(String(fd.get('email') ?? ''));
+    return r.ok ? { message: r.data?.message } : { error: r.error };
+  }, {});
 
   if (mode === 'reset') {
     return (
@@ -29,7 +41,6 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
 
   return (
     <form action={signInAction} className="space-y-4">
-      <input type="hidden" name="next" value={next} />
       {linkError ? <Notice tone="warn">That sign-in link has expired or was already used. Sign in, or request a new link.</Notice> : null}
       <div>
         <label htmlFor="email" className={field.label}>Email</label>

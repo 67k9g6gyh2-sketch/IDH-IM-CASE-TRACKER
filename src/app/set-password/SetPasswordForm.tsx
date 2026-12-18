@@ -1,10 +1,17 @@
 'use client';
 import { useActionState } from 'react';
-import { setPassword, type PasswordState } from './actions';
+import { useRouter } from 'next/navigation';
+import { setPassword } from '@/lib/api';
 import { btn, field, Notice } from '@/components/ui';
 
 export function SetPasswordForm() {
-  const [state, action, pending] = useActionState<PasswordState, FormData>(setPassword, {});
+  const router = useRouter();
+  const [state, action, pending] = useActionState<{ error?: string }, FormData>(async (_prev, fd) => {
+    const r = await setPassword(String(fd.get('password') ?? ''), String(fd.get('confirm') ?? ''));
+    if (!r.ok) return { error: r.error };
+    router.replace('/');
+    return {};
+  }, {});
   return (
     <form action={action} className="space-y-4">
       <div>

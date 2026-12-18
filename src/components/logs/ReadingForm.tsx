@@ -1,6 +1,8 @@
 'use client';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { caseHref } from '@/lib/base-path';
+import { refreshData } from '@/lib/use-load';
 import type { ActionResult, CatalogItem } from '@/lib/types';
 import type { ReadingInput } from '@/lib/validation';
 import { CatalogSearch } from '../pickers';
@@ -46,8 +48,8 @@ export function ReadingForm({
     start(async () => {
       const r = await save({ client_request_id: requestId, item_id: test.item_id, encounter_id: encounter || null, performed_on: date, reviewer_id: reviewer || null, ...steps });
       if (!r.ok) return setError(r.error);
-      router.push(encounter ? `/cases/${encounter}` : '/diagnostics');
-      router.refresh();
+      refreshData();
+      router.push(encounter ? caseHref(encounter) : '/diagnostics');
     });
   }
 

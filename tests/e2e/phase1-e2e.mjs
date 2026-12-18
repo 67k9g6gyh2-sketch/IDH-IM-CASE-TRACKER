@@ -1,5 +1,5 @@
 // Phase 1 end-to-end test: a real browser drives the running app against a local Supabase stack.
-// Fictional demonstration data only. Run in CI after `supabase start`, `npm run build` and `npm start`.
+// Fictional demonstration data only. Run in CI after `supabase start`, `npm run build` and serving the static `out/` folder.
 // Writes screenshots and results to e2e-output/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
@@ -128,7 +128,7 @@ async function main() {
     await page.screenshot({ path: `${OUT}/03-case-form-phone.png`, fullPage: true });
     const tSave = Date.now();
     await page.getByRole('button', { name: 'Submit for review' }).click();
-    await page.waitForURL(/\/cases\/[0-9a-f-]{36}$/);
+    await page.waitForURL(/\/cases\/view\/\?id=[0-9a-f-]{36}$/);
     await page.getByText('Pending review').first().waitFor();
     timings.submit_ms = Date.now() - tSave;
     timings.case_entry_total_ms = Date.now() - t0;
@@ -169,11 +169,11 @@ async function main() {
     await page.locator('ul[aria-label="Matching diagnoses"] button').filter({ hasText: /^DKA/ }).first().click();
     await page.getByRole('radio', { name: 'Assisted' }).click();
     await page.getByRole('button', { name: 'Save draft' }).click();
-    await page.waitForURL(/\/cases\/[0-9a-f-]{36}$/);
+    await page.waitForURL(/\/cases\/view\/\?id=[0-9a-f-]{36}$/);
     await page.getByText('Draft').first().waitFor();
     await page.getByRole('button', { name: 'Delete draft' }).click();
     await page.getByRole('button', { name: 'Yes, delete this draft' }).click();
-    await page.waitForURL(`${APP}/cases`);
+    await page.waitForURL(/\/cases\/$/);
     check(true, 'Draft saved without competencies, then discarded by its owner');
 
     await page.goto(`${APP}/`);

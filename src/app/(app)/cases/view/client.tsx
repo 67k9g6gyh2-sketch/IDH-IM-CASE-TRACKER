@@ -1,34 +1,56 @@
+'use client';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { requireContext } from '@/lib/context';
-import { createClient } from '@/lib/supabase/server';
-import { loadEncounter, EDITABLE } from '@/lib/encounters';
+import { useSearchParams } from 'next/navigation';
+import { supabase } from '@/lib/supabase/browser';
+import { deleteDraft, EDITABLE, LOAD_FAILED, loadEncounter, submitCase } from '@/lib/api';
+import { useLoad } from '@/lib/use-load';
+import { useAppContext } from '@/components/AuthGate';
+import { Loaded } from '@/components/Loading';
 import { COMPONENT_STATUS, ENCOUNTER_PARTICIPATION, ENTRY_STATUS, PROCEDURE_PARTICIPATION, TABLE_KIND_LABEL, formatDate, settingLabel, type Participation } from '@/lib/labels';
-import { Badge, Card, Notice, PageHeader, btn } from '@/components/ui';
+import { Badge, Card, EmptyState, Notice, PageHeader, btn } from '@/components/ui';
 import { CaseActions } from '@/components/case/CaseActions';
-import { deleteDraftAction, submitCaseAction } from '../actions';
-
-export const metadata = { title: 'Case' };
 
 const YL = ['', 'YL I', 'YL II', 'YL III'];
 
-export default async function CasePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const ctx = await requireContext();
+async function loadCase(id: string | null) {
   const loaded = await loadEncounter(id);
-  if (!loaded) notFound();
+  if (!loaded || !id) return null;
   const { enc, catalog } = loaded;
-  const supabase = await createClient();
+  const sb = supabase();
   const linkIds = enc.encounter_competency_links.map((l) => String(l.id));
   const [procedures, readings, linkEvents, caseEvents, duplicates] = await Promise.all([
-    supabase.from('procedure_logs').select('id, performed_on, participation, verified_participation, status, item:competency_items(name)').eq('encounter_id', id),
-    supabase.from('diagnostic_interpretations').select('id, performed_on, interpreted, correlated_clinically, status, item:competency_items(name)').eq('encounter_id', id),
+    sb.from('procedure_logs').select('id, performed_on, participation, verified_participation, status, item:competency_items(name)').eq('encounter_id', id),
+    sb.from('diagnostic_interpretations').select('id, performed_on, interpreted, correlated_clinically, status, item:competency_items(name)').eq('encounter_id', id),
     linkIds.length
-      ? supabase.from('validation_events').select('subject_id, action, feedback, created_at').eq('subject_table', 'encounter_competency_links').in('subject_id', linkIds).order('created_at', { ascending: false })
-      : Promise.resolve({ data: [] }),
-    supabase.from('validation_events').select('action, from_status, to_status, feedback, created_at').eq('subject_table', 'resident_encounters').eq('subject_id', id).order('created_at', { ascending: false }),
-    supabase.from('possible_duplicates').select('id').or(`encounter_a.eq.${id},encounter_b.eq.${id}`).eq('status', 'open'),
+      ? sb.from('validation_events').select('subject_id, action, feedback, created_at').eq('subject_table', 'encounter_competency_links').in('subject_id', linkIds).order('created_at', { ascending: false })
+      : Promise.resolve({ data: [], error: null }),
+    sb.from('validation_events').select('action, from_status, to_status, feedback, created_at').eq('subject_table', 'resident_encounters').eq('subject_id', id).order('created_at', { ascending: false }),
+    sb.from('possible_duplicates').select('id').or(`encounter_a.eq.${id},encounter_b.eq.${id}`).eq('status', 'open'),
   ]);
+  if ([procedures, readings, linkEvents, caseEvents, duplicates].some((r) => r.error)) throw new Error(LOAD_FAILED);
+  return { enc, catalog, procedures, readings, linkEvents, caseEvents, duplicates };
+}
+
+export function CaseView() {
+  const ctx = useAppContext();
+  const id = useSearchParams().get('id');
+  const state = useLoad(() => loadCase(id), [id]);
+  return (
+    <Loaded state={state}>
+      {(data) =>
+        data ? (
+          <CaseDetail ctx={ctx} {...data} />
+        ) : (
+          <EmptyState title="Case not found" action={<Link href="/cases" className={btn.secondary}>Back to cases</Link>}>
+            It may have been deleted, or it belongs to another resident.
+          </EmptyState>
+        )
+      }
+    </Loaded>
+  );
+}
+
+function CaseDetail({ ctx, enc, catalog, procedures, readings, linkEvents, caseEvents, duplicates }: { ctx: ReturnType<typeof useAppContext> } & NonNullable<Awaited<ReturnType<typeof loadCase>>>) {
   const feedbackByLink = new Map<string, { action: string; feedback: string | null; created_at: string }>();
   for (const ev of (linkEvents.data ?? []) as { subject_id: string; action: string; feedback: string | null; created_at: string }[]) {
     if (!feedbackByLink.has(ev.subject_id)) feedbackByLink.set(ev.subject_id, ev);
@@ -66,8 +88,8 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
           canEdit={editable}
           canSubmit={editable && enc.encounter_competency_links.length > 0}
           canDelete={isOwner && enc.status === 'draft' && !enc.submitted_at}
-          submit={submitCaseAction}
-          remove={deleteDraftAction}
+          submit={submitCase}
+          remove={deleteDraft}
         />
       ) : null}
 

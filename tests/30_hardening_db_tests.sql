@@ -8,7 +8,8 @@ select t_ok(bad is null, 'H01 no public-schema function is executable without si
 from (select string_agg(p.oid::regprocedure::text, ', ') as bad
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname not in ('t_ok', 't_as', 'item', 'grp_count')
-        and has_function_privilege('anon', p.oid, 'execute')) x;
+        and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') -- extension functions (pgcrypto
+        and has_function_privilege('anon', p.oid, 'execute')) x;                             -- lives in public only in tests)
 
 select t_ok(not exists (
           select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace

@@ -1,7 +1,33 @@
 'use client';
 import { useActionState, useState } from 'react';
-import type { InviteState } from '@/app/(app)/admin/users/actions';
+import { inviteUser } from '@/lib/api';
+import { refreshData } from '@/lib/use-load';
 import { btn, field, Notice } from './ui';
+
+type InviteState = { error?: string; message?: string };
+
+async function submitInvite(_prev: InviteState, fd: FormData): Promise<InviteState> {
+  const text = (k: string) => {
+    const v = fd.get(k);
+    return typeof v === 'string' && v.trim() ? v.trim() : undefined;
+  };
+  const roles = fd.getAll('roles').map(String);
+  if (!text('full_name') || !text('email')) return { error: 'Enter the full name and email.' };
+  if (roles.length === 0) return { error: 'Choose at least one role.' };
+  const r = await inviteUser({
+    email: text('email')!,
+    full_name: text('full_name')!,
+    roles,
+    cohort: text('cohort'),
+    year_level: text('year_level') ? Number(text('year_level')) : undefined,
+    training_start: text('training_start'),
+    subspecialty_id: text('subspecialty_id') ? Number(text('subspecialty_id')) : undefined,
+    departmental_role: text('departmental_role'),
+  });
+  if (!r.ok) return { error: r.error };
+  refreshData();
+  return { message: r.data?.message ?? 'Invitation sent.' };
+}
 
 const ROLE_LABELS: [string, string][] = [
   ['resident', 'Resident'],
@@ -14,15 +40,13 @@ const ROLE_LABELS: [string, string][] = [
 ];
 
 export function InviteForm({
-  action,
   subspecialties,
   today,
 }: {
-  action: (prev: InviteState, fd: FormData) => Promise<InviteState>;
   subspecialties: { id: number; name: string }[];
   today: string;
 }) {
-  const [state, formAction, pending] = useActionState<InviteState, FormData>(action, {});
+  const [state, formAction, pending] = useActionState<InviteState, FormData>(submitInvite, {});
   const [roles, setRoles] = useState<string[]>([]);
   const toggle = (r: string, on: boolean) => setRoles((cur) => (on ? [...cur, r] : cur.filter((x) => x !== r)));
   return (

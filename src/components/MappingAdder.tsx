@@ -1,6 +1,6 @@
 'use client';
 import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
+import { refreshData } from '@/lib/use-load';
 import type { ActionResult, CatalogItem } from '@/lib/types';
 import { CatalogSearch } from './pickers';
 import { Notice } from './ui';
@@ -16,7 +16,6 @@ export function MappingAdder({
   search: (q: string, channel: CatalogItem['channel'] | null) => Promise<CatalogItem[]>;
   add: (termId: string, itemId: string) => Promise<ActionResult>;
 }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   return (
@@ -32,7 +31,7 @@ export function MappingAdder({
             setError(null);
             const r = await add(termId, item.item_id);
             if (!r.ok) setError(r.error);
-            router.refresh();
+            refreshData();
           })
         }
       />
