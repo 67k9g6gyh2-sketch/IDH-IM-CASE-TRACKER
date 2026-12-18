@@ -229,11 +229,13 @@ async function main() {
     await cpage.screenshot({ path: `${OUT}/11-validation-desktop.png`, fullPage: true });
     await caseCard.getByRole('group', { name: /^Review / }).first().getByRole('button', { name: 'Verify' }).click();
     await caseCard.getByRole('button', { name: 'Confirm verification' }).click();
-    await caseCard.getByRole('button', { name: 'Confirm verification' }).waitFor({ state: 'detached' });
+    await caseCard.getByText('Verified', { exact: true }).waitFor();
+    await caseCard.getByRole('group', { name: /^Review / }).nth(1).waitFor(); // two items left once the list reloads
+    await caseCard.getByRole('group', { name: /^Review / }).nth(2).waitFor({ state: 'detached' });
     await caseCard.getByRole('group', { name: /^Review / }).first().getByRole('button', { name: 'Return' }).click();
     await caseCard.getByLabel('Feedback for the resident').fill('Add the chest x-ray reading, then resubmit.');
     await caseCard.getByRole('button', { name: 'Return to resident' }).click();
-    await caseCard.getByRole('button', { name: 'Return to resident' }).waitFor({ state: 'detached' });
+    await caseCard.getByText('Returned', { exact: true }).waitFor();
     const procCard = cpage.locator('section').filter({ hasText: 'Endotracheal intubation' });
     await procCard.getByRole('button', { name: 'Verify' }).click();
     await procCard.getByRole('button', { name: 'Confirm verification' }).click();

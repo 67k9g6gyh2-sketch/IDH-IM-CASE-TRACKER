@@ -38,6 +38,7 @@ export function ReviewControls({
   const [comments, setComments] = useState('');
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<Decision | null>(null);
   const scale = procedureScale ? PROCEDURE_PARTICIPATION : ENCOUNTER_PARTICIPATION;
 
   const send = () =>
@@ -49,10 +50,14 @@ export function ReviewControls({
         assessment: mode === 'verify' && category ? { category: Number(category), comments } : null,
       });
       if (!r.ok) return setError(r.error);
+      setDone(mode);
       setMode(null);
       refreshData();
     });
 
+  if (done) {
+    return <p className="mt-2 text-sm font-semibold text-muted">{done === 'verify' ? 'Verified' : done === 'return' ? 'Returned' : 'Rejected'} — saved.</p>;
+  }
   return (
     <div className="mt-2">
       <div className="flex flex-wrap gap-2" role="group" aria-label={`Review ${label}`}>
