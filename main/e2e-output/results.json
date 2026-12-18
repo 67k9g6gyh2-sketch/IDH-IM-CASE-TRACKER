@@ -1,0 +1,139 @@
+{
+  "results": [
+    {
+      "label": "Sign-up trigger creates the profile from the invitation name",
+      "ok": true
+    },
+    {
+      "label": "API sign-in works and my_context returns the resident",
+      "ok": true
+    },
+    {
+      "label": "Signed-out visitors are sent to the sign-in page",
+      "ok": true
+    },
+    {
+      "label": "Resident signs in and reaches the dashboard",
+      "ok": true
+    },
+    {
+      "label": "Dashboard fits the phone screen (no sideways scrolling)",
+      "ok": true
+    },
+    {
+      "label": "Suggested competencies start unticked",
+      "ok": true
+    },
+    {
+      "label": "Case submitted from a phone in 2.3 s of scripted entry",
+      "ok": true
+    },
+    {
+      "label": "Procedure logged from the case without re-entering it",
+      "ok": true
+    },
+    {
+      "label": "Test interpretation logged from the case",
+      "ok": true
+    },
+    {
+      "label": "Draft saved without competencies, then discarded by its owner",
+      "ok": true
+    },
+    {
+      "label": "Competency gaps page fits the phone screen",
+      "ok": true
+    },
+    {
+      "label": "No floating add button covers an open form",
+      "ok": true
+    },
+    {
+      "label": "No browser errors on the resident pages",
+      "ok": true
+    },
+    {
+      "label": "Database holds one case pending review (draft was deleted), tagged YL I",
+      "ok": true
+    },
+    {
+      "label": "Three competencies claimed with the chosen involvement, none counted before review",
+      "ok": true
+    },
+    {
+      "label": "Procedure stored as assisted and linked to the case",
+      "ok": true
+    },
+    {
+      "label": "Interpretation stored with interpreted + correlated",
+      "ok": true
+    },
+    {
+      "label": "Audit log recorded the case changes",
+      "ok": true
+    },
+    {
+      "label": "Consultant dashboard counts 1 case, 1 procedure, 1 reading to review",
+      "ok": true
+    },
+    {
+      "label": "Consultants are told case logging is for residents",
+      "ok": true
+    },
+    {
+      "label": "Consultant verifies one competency and returns another with feedback; the third stays pending",
+      "ok": true
+    },
+    {
+      "label": "The case becomes partly verified",
+      "ok": true
+    },
+    {
+      "label": "Procedure verified at the participation the consultant saw",
+      "ok": true
+    },
+    {
+      "label": "Test interpretation verified with an optional assessment",
+      "ok": true
+    },
+    {
+      "label": "The resident sees the returned item and the feedback on the dashboard",
+      "ok": true
+    },
+    {
+      "label": "Conference page fits the phone screen",
+      "ok": true
+    },
+    {
+      "label": "Resident schedules a conference, documents it, uploads a file, reports attendance and submits",
+      "ok": true
+    },
+    {
+      "label": "One official record (CONF-20261218-01) with presenter, moderator and reactor as separate duties",
+      "ok": true
+    },
+    {
+      "label": "Resident record: one conference attended and one presentation, once approved",
+      "ok": true
+    },
+    {
+      "label": "Private file: the public address is refused (400)",
+      "ok": true
+    },
+    {
+      "label": "Private file: no link for signed-out visitors or for a resident without a duty in the conference",
+      "ok": true
+    },
+    {
+      "label": "Private file: the presenter gets a short-lived link that works",
+      "ok": true
+    }
+  ],
+  "timings": {
+    "case_form_load_ms": 111,
+    "diagnosis_search_ms": 287,
+    "suggestions_ms": 325,
+    "submit_ms": 844,
+    "case_entry_total_ms": 2343
+  }
+}

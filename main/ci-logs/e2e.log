@@ -1,0 +1,37 @@
+PASS: Sign-up trigger creates the profile from the invitation name
+preflight sign-in: ok
+preflight my_context: {"email":"demo.resident.e2e@example.test","roles":["resident"],"user_id":"bad2db09-2b98-4e1d-89d1-b1dd07c3ef61","resident":{"id":"b7cde5fd-cf08-47a6-b545-f6a988a5f96c","cohort":"E2E Demo Batch","status":"active","rotation":null,"year_level":1,"training_start":"2026-06-01"},"full_name":"Demo Resident E2E","is_active":true,"consultant":null,"curriculum":{"id":"2ab3aea3-f655-59de-aa46-8a502c1fdf49","
+PASS: API sign-in works and my_context returns the resident
+PASS: Signed-out visitors are sent to the sign-in page
+PASS: Resident signs in and reaches the dashboard
+PASS: Dashboard fits the phone screen (no sideways scrolling)
+PASS: Suggested competencies start unticked
+PASS: Case submitted from a phone in 2.3 s of scripted entry
+PASS: Procedure logged from the case without re-entering it
+PASS: Test interpretation logged from the case
+PASS: Draft saved without competencies, then discarded by its owner
+PASS: Competency gaps page fits the phone screen
+PASS: No floating add button covers an open form
+PASS: No browser errors on the resident pages
+PASS: Database holds one case pending review (draft was deleted), tagged YL I
+PASS: Three competencies claimed with the chosen involvement, none counted before review
+PASS: Procedure stored as assisted and linked to the case
+PASS: Interpretation stored with interpreted + correlated
+PASS: Audit log recorded the case changes
+consultant card: ENTRIES NAMING YOU AS REVIEWER CASES 1 PROCEDURES 1 TEST READINGS 1 Counts include entries still open for review.
+PASS: Consultant dashboard counts 1 case, 1 procedure, 1 reading to review
+PASS: Consultants are told case logging is for residents
+PASS: Consultant verifies one competency and returns another with feedback; the third stays pending
+PASS: The case becomes partly verified
+PASS: Procedure verified at the participation the consultant saw
+PASS: Test interpretation verified with an optional assessment
+PASS: The resident sees the returned item and the feedback on the dashboard
+PASS: Conference page fits the phone screen
+PASS: Resident schedules a conference, documents it, uploads a file, reports attendance and submits
+PASS: One official record (CONF-20261218-01) with presenter, moderator and reactor as separate duties
+PASS: Resident record: one conference attended and one presentation, once approved
+PASS: Private file: the public address is refused (400)
+PASS: Private file: no link for signed-out visitors or for a resident without a duty in the conference
+PASS: Private file: the presenter gets a short-lived link that works
+ALL PHASE 1 END-TO-END CHECKS PASSED
+{"case_form_load_ms":111,"diagnosis_search_ms":287,"suggestions_ms":325,"submit_ms":844,"case_entry_total_ms":2343}

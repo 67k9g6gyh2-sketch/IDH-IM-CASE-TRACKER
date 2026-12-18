@@ -1,0 +1,59 @@
+
+> idh-im-case-tracker@0.3.0 build
+> next build
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 6.5s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/30) ...
+   Generating static pages (7/30) 
+   Generating static pages (14/30) 
+   Generating static pages (22/30) 
+ ✓ Generating static pages (30/30)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    8.67 kB         208 kB
+├ ○ /_not-found                            996 B         104 kB
+├ ○ /admin/users                         2.63 kB         202 kB
+├ ○ /auth/callback                         132 B         180 kB
+├ ○ /auth/confirm                          132 B         180 kB
+├ ○ /calendar                            5.19 kB         205 kB
+├ ○ /cases                               2.13 kB         202 kB
+├ ○ /cases/edit                          1.49 kB         206 kB
+├ ○ /cases/new                             912 B         206 kB
+├ ○ /cases/view                          3.69 kB         203 kB
+├ ○ /competencies                        2.43 kB         202 kB
+├ ○ /conferences                         5.08 kB         205 kB
+├ ○ /conferences/new                      2.7 kB         206 kB
+├ ○ /conferences/view                    5.93 kB         209 kB
+├ ○ /diagnostics                         1.46 kB         201 kB
+├ ○ /diagnostics/new                     3.49 kB         203 kB
+├ ○ /icon.svg                                0 B            0 B
+├ ○ /login                                  5 kB         197 kB
+├ ○ /manifest.webmanifest                  123 B         103 kB
+├ ○ /procedures                          1.45 kB         201 kB
+├ ○ /procedures/new                      3.81 kB         203 kB
+├ ○ /profile                             2.81 kB         202 kB
+├ ○ /reports                               165 B         106 kB
+├ ○ /residents                             165 B         106 kB
+├ ○ /set-password                          991 B         200 kB
+├ ○ /settings                            4.62 kB         204 kB
+├ ○ /settings/mappings                    4.1 kB         204 kB
+└ ○ /validation                          5.21 kB         205 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-10e97c251ad6d290.js       46.7 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.92 kB
+
+
+○  (Static)  prerendered as static content
+

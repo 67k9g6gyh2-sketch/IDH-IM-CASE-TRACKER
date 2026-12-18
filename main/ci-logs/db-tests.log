@@ -1,0 +1,387 @@
+NOTICE:  database "idh_test" does not exist, skipping
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:13: NOTICE:  trigger "on_auth_user_created" for relation "auth.users" does not exist, skipping
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "digest"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "digest"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "hmac"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "hmac"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "crypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "gen_salt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "gen_salt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "encrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "decrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "encrypt_iv"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "decrypt_iv"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "gen_random_bytes"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "gen_random_uuid"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_encrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_encrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_key_id"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "armor"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "armor"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "dearmor"
+psql:supabase/migrations/20261217000400_phase1_case_tracker.sql:389: WARNING:  no privileges could be revoked for "pgp_armor_headers"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_key_id"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "armor"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "armor"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "dearmor"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "pgp_armor_headers"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "digest"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "digest"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "hmac"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "hmac"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "crypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "gen_salt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "gen_salt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "encrypt_iv"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "decrypt_iv"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "gen_random_bytes"
+psql:supabase/migrations/20261217000500_hardening.sql:9: WARNING:  no privileges could be revoked for "gen_random_uuid"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_key_id"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "armor"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "armor"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "dearmor"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_armor_headers"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "digest"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "digest"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "hmac"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "hmac"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "crypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "gen_salt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "gen_salt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "encrypt_iv"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "decrypt_iv"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "gen_random_bytes"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "gen_random_uuid"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:10: WARNING:  no privileges could be revoked for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "digest"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "digest"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "hmac"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "hmac"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "crypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "gen_salt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "gen_salt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "encrypt_iv"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "decrypt_iv"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "gen_random_bytes"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "gen_random_uuid"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_encrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_sym_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_encrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_decrypt"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_decrypt_bytea"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_key_id"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "armor"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "armor"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "dearmor"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_armor_headers"
+psql:supabase/migrations/20261217000500_hardening.sql:11: WARNING:  no privileges were granted for "pgp_pub_encrypt_bytea"
+491
+psql:tests/10_phase0_db_tests.sql:47: NOTICE:  PASS: T01 all 15 Annex A domains are present
+
+psql:tests/10_phase0_db_tests.sql:49: NOTICE:  PASS: T02 678 target groups, 675 numeric, minimums sum to 3509 (matches PDF tally)
+
+psql:tests/10_phase0_db_tests.sql:52: NOTICE:  PASS: T02 shared target: infectious pulmonary diseases = one group of 30 with 3 members
+
+
+psql:tests/10_phase0_db_tests.sql:80: NOTICE:  PASS: T05 replayed submission refused (same client_request_id)
+psql:tests/10_phase0_db_tests.sql:85: NOTICE:  PASS: Channel check: a procedure item cannot be claimed as an encounter link
+pending_review
+psql:tests/10_phase0_db_tests.sql:92: NOTICE:  PASS: T07 pending activity shows as pending (1) and adds 0 to verified totals
+
+psql:tests/10_phase0_db_tests.sql:97: NOTICE:  PASS: Residents cannot validate their own activities
+psql:tests/10_phase0_db_tests.sql:102: NOTICE:  PASS: Status cannot be set by direct UPDATE (column privileges)
+
+psql:tests/10_phase0_db_tests.sql:109: NOTICE:  PASS: T09 resident B cannot read resident A's encounters, links, procedures, interpretations or episodes
+
+psql:tests/10_phase0_db_tests.sql:115: NOTICE:  PASS: T09 resident B cannot create records in resident A's name
+
+verified
+verified
+verified
+verified
+verified
+verified
+verified
+returned
+psql:tests/10_phase0_db_tests.sql:126: NOTICE:  PASS: T06 ABG interpretation verified (counts 1) while returned intubation counts 0
+
+psql:tests/10_phase0_db_tests.sql:129: NOTICE:  PASS: T03 pneumonia + pulmonary TB in one encounter add 1, not 2, to the shared target of 30
+
+psql:tests/10_phase0_db_tests.sql:132: NOTICE:  PASS: T04 one encounter counts once toward each of 5 distinct targets
+
+psql:tests/10_phase0_db_tests.sql:134: NOTICE:  PASS: Encounter status rolls up to verified when all its links are verified
+
+
+pending_review
+psql:tests/10_phase0_db_tests.sql:146: NOTICE:  PASS: T05 possible duplicate flagged for review (not merged or deleted)
+
+
+verified
+psql:tests/10_phase0_db_tests.sql:151: NOTICE:  PASS: T05 verified follow-up of the same episode does not raise the count (policy: distinct episode)
+
+
+
+verified
+psql:tests/10_phase0_db_tests.sql:162: NOTICE:  PASS: T17 corrected record keeps its revision history (audit rows + 2 review events)
+
+psql:tests/10_phase0_db_tests.sql:164: NOTICE:  PASS: Assisted intubation is verified but does not meet the proposed "performed under direct supervision" minimum
+
+
+
+psql:tests/10_phase0_db_tests.sql:177: NOTICE:  PASS: T08 promotion to YL II keeps history, the YL I tag on old encounters and cumulative counts
+
+psql:tests/10_phase0_db_tests.sql:184: NOTICE:  PASS: T19 N/A and blank targets are excluded from the completion average (675 numeric, 3 qualitative)
+
+psql:tests/10_phase0_db_tests.sql:189: NOTICE:  PASS: Overall completion = mean of capped per-target ratios (recomputed independently)
+
+
+psql:tests/10_phase0_db_tests.sql:215: NOTICE:  PASS: T10 one conference = one official record (duplicate conference code refused)
+
+
+
+
+
+
+
+psql:tests/10_phase0_db_tests.sql:226: NOTICE:  PASS: T11–T12 multiple participants; moderator and two reactors stored as separate rows
+
+psql:tests/10_phase0_db_tests.sql:229: NOTICE:  PASS: T13 assigned reactor recorded as absent: assignment and attendance are separate
+
+psql:tests/10_phase0_db_tests.sql:231: NOTICE:  PASS: T15 presenting the case at conference adds no clinical encounter credit
+
+
+psql:tests/10_phase0_db_tests.sql:243: NOTICE:  PASS: T14 & T16 resident sees 1 presentation, 1/1 expected attended; the cancelled conference is excluded
+
+
+psql:tests/10_phase0_db_tests.sql:249: NOTICE:  PASS: Chairman reads departmental aggregates but no individual clinical rows
+
+psql:tests/10_phase0_db_tests.sql:257: NOTICE:  PASS: Active curriculum targets cannot be edited in place (new version required)
+ALL DATABASE TESTS PASSED
+psql:tests/20_phase1_db_tests.sql:8: NOTICE:  PASS: P01 diagnosis vocabulary built from catalog disease and emergency items
+
+psql:tests/20_phase1_db_tests.sql:10: NOTICE:  PASS: P01 "Dyslipidemia" maps to its Cardiology, Endocrinology and Clinical Nutrition targets
+
+psql:tests/20_phase1_db_tests.sql:12: NOTICE:  PASS: P01 catalog-derived mappings start unapproved
+
+
+psql:tests/20_phase1_db_tests.sql:17: NOTICE:  PASS: P02 catalog search finds pulmonology pneumonia
+
+psql:tests/20_phase1_db_tests.sql:20: NOTICE:  PASS: P02 channel filter: ABG search in the interpretation log returns only interpretation items
+
+psql:tests/20_phase1_db_tests.sql:24: NOTICE:  PASS: P03 diagnosis search matches abbreviations and corrected spellings (GERD, CAP, myelofibrosis)
+
+psql:tests/20_phase1_db_tests.sql:27: NOTICE:  PASS: P03 word search uses category context (ID "Pulmonary" under Tuberculosis; Nephrology "Primary" hypertension)
+
+psql:tests/20_phase1_db_tests.sql:28: NOTICE:  PASS: P03 one-letter queries return nothing
+
+psql:tests/20_phase1_db_tests.sql:31: NOTICE:  PASS: P04 suggestions for "Pneumonia" include the shared pulmonology target and are flagged unapproved
+
+psql:tests/20_phase1_db_tests.sql:44: NOTICE:  PASS: P05 a replayed save returns the same encounter instead of a copy
+
+psql:tests/20_phase1_db_tests.sql:48: NOTICE:  PASS: P05 one draft with 2 claims; reference code stored upper-case; year level taken on the encounter date
+
+psql:tests/20_phase1_db_tests.sql:58: NOTICE:  PASS: P06 two residents on one patient share one episode and keep separate encounters
+
+
+psql:tests/20_phase1_db_tests.sql:61: NOTICE:  PASS: P06 resident B still sees only B's own encounters
+
+psql:tests/20_phase1_db_tests.sql:67: NOTICE:  PASS: P07 future encounter dates are refused
+psql:tests/20_phase1_db_tests.sql:71: NOTICE:  PASS: P07 a name typed as the reference code is refused (format check)
+pending_review
+psql:tests/20_phase1_db_tests.sql:81: NOTICE:  PASS: P08 editing removed the unticked claim and submitting sent the case for review
+
+psql:tests/20_phase1_db_tests.sql:85: NOTICE:  PASS: P08 a case under review cannot be edited by the resident
+psql:tests/20_phase1_db_tests.sql:89: NOTICE:  PASS: P09 submitted cases cannot be deleted
+
+psql:tests/20_phase1_db_tests.sql:91: NOTICE:  PASS: P09 an unsubmitted draft can be discarded by its owner
+
+psql:tests/20_phase1_db_tests.sql:99: NOTICE:  PASS: P10 dashboard counts: 1 case pending review, 1 procedure pending, 2 recent items
+
+psql:tests/20_phase1_db_tests.sql:101: NOTICE:  PASS: P10 progress is reported for all 15 domains
+
+psql:tests/20_phase1_db_tests.sql:103: NOTICE:  PASS: P11 app context returns the signed-in user, roles and year level
+
+psql:tests/20_phase1_db_tests.sql:104: NOTICE:  PASS: P12 recent diagnoses offered for one-tap entry
+
+
+psql:tests/20_phase1_db_tests.sql:110: NOTICE:  PASS: P13 resident A cannot read resident B's dashboard or diagnoses
+
+
+psql:tests/20_phase1_db_tests.sql:117: NOTICE:  PASS: P14 only residents can log cases
+psql:tests/20_phase1_db_tests.sql:121: NOTICE:  PASS: P15 year level is read from history by date (YL I before promotion, YL II after)
+
+psql:tests/20_phase1_db_tests.sql:123: NOTICE:  PASS: P16 item catalog view lists all 837 items (30 procedure targets)
+
+ALL PHASE 1 DATABASE TESTS PASSED
+
+psql:tests/25_phase2_db_tests.sql:27: NOTICE:  PASS: C01 a resident schedules a conference; it gets one official code
+
+psql:tests/25_phase2_db_tests.sql:34: NOTICE:  PASS: C02 presenter, moderator and reactor are separate rows with name snapshots (external reactor included)
+
+psql:tests/25_phase2_db_tests.sql:37: NOTICE:  PASS: C03 every active resident is expected to attend; nobody is marked present yet
+
+
+psql:tests/25_phase2_db_tests.sql:45: NOTICE:  PASS: C04 another resident cannot assign duties on a conference they did not organize
+psql:tests/25_phase2_db_tests.sql:49: NOTICE:  PASS: C05 residents cannot mark attendance, even their own
+
+psql:tests/25_phase2_db_tests.sql:54: NOTICE:  PASS: C06 a resident reports attendance with a reflection; it waits for verification
+
+
+
+
+
+psql:tests/25_phase2_db_tests.sql:67: NOTICE:  PASS: C07 attendance is verified by the Training Officer; consultant attendance is recorded apart from the moderator duty
+
+
+
+
+psql:tests/25_phase2_db_tests.sql:80: NOTICE:  PASS: C08 a submitted conference cannot be edited, and never by an unrelated resident
+
+
+
+psql:tests/25_phase2_db_tests.sql:87: NOTICE:  PASS: C09 documentation → submitted → under review → approved by the Training Officer
+
+psql:tests/25_phase2_db_tests.sql:92: NOTICE:  PASS: C10 resident A gains one conference attended and one presentation once it is approved
+
+
+psql:tests/25_phase2_db_tests.sql:97: NOTICE:  PASS: C11 a resident sees their own presentation and attendance history
+
+
+
+psql:tests/25_phase2_db_tests.sql:107: NOTICE:  PASS: C12 cancelled conferences and excused absences do not count as expected attendance
+
+
+psql:tests/25_phase2_db_tests.sql:118: NOTICE:  PASS: C13 citing a case in a conference adds no clinical credit
+
+
+
+psql:tests/25_phase2_db_tests.sql:131: NOTICE:  PASS: C14 a resident with no duty in the conference cannot see its files or their records
+
+psql:tests/25_phase2_db_tests.sql:136: NOTICE:  PASS: C15 nor upload files to it
+
+psql:tests/25_phase2_db_tests.sql:140: NOTICE:  PASS: C16 the Training Officer can see the conference files
+
+psql:tests/25_phase2_db_tests.sql:142: NOTICE:  PASS: C17 the conference file bucket is private
+
+ALL PHASE 2 DATABASE TESTS PASSED
+psql:tests/30_hardening_db_tests.sql:12: NOTICE:  PASS: H01 no public-schema function is executable without signing in
+
+psql:tests/30_hardening_db_tests.sql:20: NOTICE:  PASS: H02 trigger functions and internal helpers cannot be called directly by signed-in users
+
+psql:tests/30_hardening_db_tests.sql:28: NOTICE:  PASS: H03 signed-in users keep the functions the app and the access policies call
+
+psql:tests/30_hardening_db_tests.sql:35: NOTICE:  PASS: H04 every public-schema function has a fixed search_path
+
+
+psql:tests/30_hardening_db_tests.sql:46: NOTICE:  PASS: H05 a resident can still log a case; integrity triggers still run
+
+psql:tests/30_hardening_db_tests.sql:49: NOTICE:  PASS: H05 audit trigger still records the change
+
+ALL HARDENING DATABASE TESTS PASSED
+
+
+psql:tests/35_phase3_db_tests.sql:31: NOTICE:  PASS: V01 another resident cannot verify a case that names no supervising consultant
+psql:tests/35_phase3_db_tests.sql:32: NOTICE:  PASS: V01 and sees nothing in a review queue
+
+
+psql:tests/35_phase3_db_tests.sql:37: NOTICE:  PASS: V02 a consultant cannot verify a case assigned to nobody (or to someone else)
+
+psql:tests/35_phase3_db_tests.sql:41: NOTICE:  PASS: V03 the system administrator sees the case in the review queue (admin_can_review on)
+
+verified
+psql:tests/35_phase3_db_tests.sql:46: NOTICE:  PASS: V03 the administrator verifies one competency; the case becomes partially verified
+
+
+psql:tests/35_phase3_db_tests.sql:52: NOTICE:  PASS: V04 with admin_can_review off the administrator has no review queue and reads no clinical records
+
+psql:tests/35_phase3_db_tests.sql:56: NOTICE:  PASS: V04 and cannot review
+
+psql:tests/35_phase3_db_tests.sql:65: NOTICE:  PASS: V05 an administrator who is also a resident does not see their own entries in the queue
+
+psql:tests/35_phase3_db_tests.sql:69: NOTICE:  PASS: V05 and cannot verify them
+
+psql:tests/35_phase3_db_tests.sql:79: NOTICE:  PASS: V06 returning an item requires written feedback
+returned
+1
+
+psql:tests/35_phase3_db_tests.sql:85: NOTICE:  PASS: V07 the resident is notified of the returned item with the feedback
+
+psql:tests/35_phase3_db_tests.sql:87: NOTICE:  PASS: V08 the resident can read the assessment recorded with the verification
+
+psql:tests/35_phase3_db_tests.sql:91: NOTICE:  PASS: V09 residents cannot assess their own entries
+
+psql:tests/35_phase3_db_tests.sql:94: NOTICE:  PASS: V10 other residents do not see the notification
+
+
+psql:tests/35_phase3_db_tests.sql:97: NOTICE:  PASS: V11 a consultant assigned as moderator is notified of the duty
+
+ALL PHASE 3 DATABASE TESTS PASSED
