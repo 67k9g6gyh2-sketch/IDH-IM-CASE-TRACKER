@@ -1,7 +1,7 @@
-import { ComingLater } from '@/components/ui';
+import { ValidationView } from './client';
 
 export const metadata = { title: 'Validation' };
 
-export default function Page() {
-  return <ComingLater phase={3} title="Validation">Consultants will verify or return each competency, procedure and interpretation, with feedback.</ComingLater>;
+export default function ValidationPage() {
+  return <ValidationView />;
 }

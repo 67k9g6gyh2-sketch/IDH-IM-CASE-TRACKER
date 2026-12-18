@@ -9,3 +9,12 @@ do $$ begin
 end $$;
 grant usage on schema public, auth to anon, authenticated;
 grant execute on function auth.uid() to authenticated;
+-- storage: just enough of Supabase Storage's tables for the bucket row and the row-level policies on objects
+create schema if not exists storage;
+create table if not exists storage.buckets (id text primary key, name text not null, public boolean default false,
+  file_size_limit bigint, allowed_mime_types text[]);
+create table if not exists storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets(id),
+  name text, owner uuid, created_at timestamptz default now());
+alter table storage.objects enable row level security;
+grant usage on schema storage to anon, authenticated;
+grant select, insert on storage.objects to authenticated;

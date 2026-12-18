@@ -1,7 +1,12 @@
-import { ComingLater } from '@/components/ui';
+import { Suspense } from 'react';
+import { ConferencesView } from './client';
 
 export const metadata = { title: 'Conferences' };
 
-export default function Page() {
-  return <ComingLater phase={2} title="Conferences">Conference scheduling, case presentations, moderators, reactors and attendance records.</ComingLater>;
+export default function ConferencesPage() {
+  return (
+    <Suspense>
+      <ConferencesView />
+    </Suspense>
+  );
 }

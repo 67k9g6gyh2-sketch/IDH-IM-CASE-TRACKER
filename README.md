@@ -7,7 +7,9 @@ Internal Medicine residents of Iloilo Doctors' Hospital.
 | --- | --- |
 | 0 — Annex A extraction, schema, counting engine | Done (draft for Training Officer review) |
 | 1 — Clinical case tracker | Built; demo at https://67k9g6gyh2-sketch.github.io/IDH-IM-CASE-TRACKER/ (fictional data only) |
-| 2 — Conferences · 3 — Validation · 4 — Monitoring and reports · 5 — Production preparation | Not started |
+| 2 — Conferences, attendance, academic calendar, private files | Built (see "Phase 2 and 3 contents") |
+| 3 — Consultant validation, feedback, notifications | Built |
+| 4 — Monitoring and reports · 5 — Production preparation | Not started |
 
 Counting rules marked *proposed* (follow-ups, cross-listed conditions, procedure participation minimums,
 interpretation credit) are stored as settings and stay unapproved until the Training Officer signs them off.
@@ -24,6 +26,27 @@ interpretation credit) are stored as settings and stay unapproved until the Trai
 - Training Officer screen to review, add and approve diagnosis → competency mappings.
 - System administrator screen to invite users, assign roles and deactivate accounts.
 - Installable on phones (web app manifest); no records are cached on the device.
+
+## Phase 2 and 3 contents
+
+- **Conferences:** schedule (residents, Chief Resident, Training Officers); duties as separate rows (presenters,
+  moderators, reactors, attending of the case, external guests) with name snapshots; documentation with
+  de-identification prompts; submit → review → approval by the Training Officer; return with a note; cancel.
+- **Attendance:** every active resident is expected; the Chief Resident or Training Officer records present, excused,
+  absent or exempt; consultant attendance is recorded apart from duties; residents report attendance with a
+  reflection, which counts only once confirmed. Cancelled conferences are never counted.
+- **Files:** private bucket; uploads require a de-identification confirmation; downloads use two-minute signed links
+  issued only to the organizer, assigned participants and the Chief Resident / Training Officers.
+- **Academic calendar** (month view) and each resident's **conference record** (presentations, attendance).
+  Citing a case in a conference never adds clinical credit.
+- **Validation queue:** consultants see entries naming them; the Training Officer and assistants see all; each
+  competency, procedure and test reading is verified, returned or rejected on its own (feedback required to return
+  or reject; the verified participation is recorded for procedures). An optional assessment uses the proposed
+  five-level scale. Nobody can review their own entries.
+- **System administrator as reviewer:** on by default for the demo (`admin_can_review`, Settings → Administration).
+  When off, administrators read no clinical records, as in the original design.
+- **Updates:** residents are told on the dashboard when an item is returned or rejected (with the feedback) or a case is
+  fully verified; anyone given a conference duty is told about it. No email is sent.
 
 ## Repository layout
 

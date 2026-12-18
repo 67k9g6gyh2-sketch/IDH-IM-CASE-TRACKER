@@ -7,7 +7,10 @@ import { caseHref } from '@/lib/base-path';
 import { useLoad } from '@/lib/use-load';
 import { bandFor, COMPONENT_STATUS, ENTRY_STATUS, formatDate } from '@/lib/labels';
 import type { GroupProgress } from '@/lib/types';
+import { loadConferenceSummary } from '@/lib/conferences';
+import { countQueue } from '@/lib/review';
 import { useAppContext } from '@/components/AuthGate';
+import { NotificationsCard } from '@/components/Notifications';
 import { Loaded } from '@/components/Loading';
 import { Badge, BandChip, Card, EmptyState, ExposureBar, PageHeader, Stat, btn } from '@/components/ui';
 
@@ -52,7 +55,8 @@ async function loadResidentDashboard(residentId: string, version: string) {
     sb.rpc('resident_domain_progress', { p_resident: residentId, p_version: version }),
     sb.rpc('resident_group_progress', { p_resident: residentId, p_version: version }),
   ]);
-  return { dash: must(dash), summary: must(summary), domains: must(domains), groups: must(groups) };
+  const [conferences, reviews] = await Promise.all([loadConferenceSummary(residentId), countQueue()]);
+  return { dash: must(dash), summary: must(summary), domains: must(domains), groups: must(groups), conferences, reviews };
 }
 
 function ResidentDashboard({ ctx }: { ctx: AppContext }) {
@@ -61,7 +65,7 @@ function ResidentDashboard({ ctx }: { ctx: AppContext }) {
   return <Loaded state={state}>{(data) => <ResidentDashboardBody ctx={ctx} {...data} />}</Loaded>;
 }
 
-function ResidentDashboardBody({ ctx, dash, summary, domains, groups }: { ctx: AppContext } & Awaited<ReturnType<typeof loadResidentDashboard>>) {
+function ResidentDashboardBody({ ctx, dash, summary, domains, groups, conferences, reviews }: { ctx: AppContext } & Awaited<ReturnType<typeof loadResidentDashboard>>) {
   const resident = ctx.resident!;
   const d = (dash ?? {}) as Partial<DashboardData>;
   const s = (Array.isArray(summary) ? summary[0] : summary) as
@@ -90,7 +94,7 @@ function ResidentDashboardBody({ ctx, dash, summary, domains, groups }: { ctx: A
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Link href="/cases/new" className={btn.accent}>Log New Case</Link>
         <Link href="/procedures/new" className={btn.secondary}>Log Procedure</Link>
-        <span className={`${btn.secondary} cursor-not-allowed opacity-60`} title="Conference records arrive in Phase 2">Add Conference</span>
+        <Link href="/conferences/new" className={btn.secondary}>Add Conference</Link>
         <Link href="/competencies?show=unmet" className={btn.secondary}>View Competency Gaps</Link>
       </div>
 
@@ -106,9 +110,15 @@ function ResidentDashboardBody({ ctx, dash, summary, domains, groups }: { ctx: A
         />
         <Stat label="Procedures" value={d.procedures_verified ?? 0} sub={`${d.procedures_performed ?? 0} performed · ${d.procedures_pending ?? 0} pending`} href="/procedures" />
         <Stat label="Test interpretations" value={d.readings_verified ?? 0} sub={`${d.readings_pending ?? 0} pending`} href="/diagnostics" />
-        <Stat label="Conferences attended" value="—" sub="Phase 2" />
-        <Stat label="Cases presented" value="—" sub="Phase 2" />
+        <Stat label="Conferences attended" value={conferences?.attended ?? 0} sub={conferences?.attendance_pct == null ? 'no attendance recorded yet' : `${conferences.attendance_pct}% of expected`} href="/conferences?tab=mine" />
+        <Stat label="Cases presented" value={conferences?.presentations ?? 0} sub={`${conferences?.moderated ?? 0} moderated`} href="/conferences?tab=mine" />
       </div>
+      {reviews > 0 ? (
+        <Link href="/validation" className="block rounded-xl border border-accent bg-accent-soft px-4 py-3 text-sm font-semibold text-accent">
+          {reviews} {reviews === 1 ? 'entry is' : 'entries are'} waiting for your review →
+        </Link>
+      ) : null}
+      <NotificationsCard />
       <p className="text-xs text-muted">
         Numerical exposure counts consultant-verified cases against Annex A recommended minimums. It is not a measure of competence or readiness to graduate.
       </p>
@@ -159,7 +169,7 @@ function ResidentDashboardBody({ ctx, dash, summary, domains, groups }: { ctx: A
 
           <Card title="Latest consultant feedback">
             {(d.feedback ?? []).length === 0 ? (
-              <p className="text-sm text-muted">No feedback yet. Consultant review arrives in Phase 3.</p>
+              <p className="text-sm text-muted">No feedback yet. It appears here when a consultant verifies or returns your entries.</p>
             ) : (
               <ul className="space-y-3">
                 {(d.feedback ?? []).map((f, i) => (
@@ -207,7 +217,7 @@ function ResidentDashboardBody({ ctx, dash, summary, domains, groups }: { ctx: A
 
 async function loadStaffDashboard(ctx: AppContext) {
   const sb = supabase();
-  const [enc, proc, read, dept] = await Promise.all([
+  const [enc, proc, read, dept, reviews] = await Promise.all([
     ctx.consultant
       ? sb.from('resident_encounters').select('id', { count: 'exact', head: true })
           .eq('supervising_consultant_id', ctx.consultant.id).in('status', ['submitted', 'pending_review', 'partially_verified'])
@@ -221,10 +231,12 @@ async function loadStaffDashboard(ctx: AppContext) {
     (isProgramReader(ctx) || hasRole(ctx, 'chairman')) && ctx.curriculum
       ? sb.rpc('department_domain_summary', { p_version: ctx.curriculum.id })
       : null,
+    hasRole(ctx, 'consultant', 'training_officer', 'assistant_training_officer', 'system_admin') ? countQueue() : Promise.resolve(null),
   ]);
   if ([enc, proc, read, dept].some((r) => r?.error)) throw new Error(LOAD_FAILED);
   return {
     review: ctx.consultant ? { cases: enc?.count ?? 0, procedures: proc?.count ?? 0, readings: read?.count ?? 0 } : null,
+    waiting: reviews,
     dept: (dept?.data ?? []) as { domain: string; residents: number; mean_numerical_completion: number | null }[],
   };
 }
@@ -239,8 +251,18 @@ function StaffDashboard({ ctx }: { ctx: AppContext }) {
   );
 }
 
-function StaffCards({ ctx, review, dept }: { ctx: AppContext } & Awaited<ReturnType<typeof loadStaffDashboard>>) {
-  const cards: React.ReactNode[] = [];
+function StaffCards({ ctx, review, dept, waiting }: { ctx: AppContext } & Awaited<ReturnType<typeof loadStaffDashboard>>) {
+  const cards: React.ReactNode[] = [<NotificationsCard key="updates" />];
+  if (waiting !== null) {
+    cards.push(
+      <Card key="queue" title="Review queue">
+        <p className="mb-3 text-sm text-ink">
+          {waiting === 0 ? 'Nothing is waiting for your review.' : `${waiting} ${waiting === 1 ? 'entry is' : 'entries are'} waiting for your review.`}
+        </p>
+        <Link href="/validation" className={btn.primary}>Open the review queue</Link>
+      </Card>,
+    );
+  }
   if (review) {
     cards.push(
       <Card key="consultant" title="Entries naming you as reviewer">
@@ -249,7 +271,7 @@ function StaffCards({ ctx, review, dept }: { ctx: AppContext } & Awaited<ReturnT
           <Stat label="Procedures" value={review.procedures} />
           <Stat label="Test readings" value={review.readings} />
         </div>
-        <p className="mt-3 text-sm text-muted">The review queue (verify, return with feedback) arrives in Phase 3.</p>
+        <p className="mt-3 text-sm text-muted">Counts include entries still open for review.</p>
       </Card>,
     );
   }
@@ -282,5 +304,5 @@ function StaffCards({ ctx, review, dept }: { ctx: AppContext } & Awaited<ReturnT
       </Card>,
     );
   }
-  return cards.length ? <>{cards}</> : <EmptyState title="No role assigned yet">Ask the system administrator to assign your role.</EmptyState>;
+  return cards.length > 1 ? <>{cards}</> : <EmptyState title="No role assigned yet">Ask the system administrator to assign your role.</EmptyState>;
 }

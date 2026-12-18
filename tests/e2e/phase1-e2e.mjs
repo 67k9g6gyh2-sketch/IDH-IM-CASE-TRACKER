@@ -1,4 +1,4 @@
-// Phase 1 end-to-end test: a real browser drives the running app against a local Supabase stack.
+// Phase 1–3 end-to-end test: a real browser drives the running app against a local Supabase stack.
 // Fictional demonstration data only. Run in CI after `supabase start`, `npm run build` and serving the static `out/` folder.
 // Writes screenshots and results to e2e-output/.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { chromium, devices } from 'playwright';
 const APP = process.env.APP_URL ?? 'http://localhost:3000';
 const OUT = 'e2e-output';
 const PASSWORD = 'Demo-Password-2026!';
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 mkdirSync(OUT, { recursive: true });
 
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
@@ -67,6 +68,11 @@ async function main() {
   );
   await must(admin.from('year_level_history').insert({ resident_id: resident.id, year_level: 1, start_date: daysAgo(200) }), 'history');
   await must(admin.from('consultants').insert({ user_id: consultantUser, full_name: 'Demo Consultant E2E' }), 'consultant');
+  const resident2User = await makeUser('demo.resident2.e2e@example.test', 'Demo Resident Two E2E', ['resident']);
+  await must(
+    admin.from('residents').insert({ user_id: resident2User, cohort_id: cohort.id, current_year_level: 1, training_start: daysAgo(200) }),
+    'resident 2',
+  );
 
   // Preflight through the API (separates sign-in and database problems from screen problems)
   const anonClient = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
@@ -214,6 +220,109 @@ async function main() {
     const blocked = await cpage.goto(`${APP}/cases/new`);
     await cpage.getByText('Only residents log cases').waitFor();
     check(blocked?.ok(), 'Consultants are told case logging is for residents');
+
+    // ── Phase 3: the consultant reviews each activity on its own ──────────
+    await cpage.goto(`${APP}/validation`);
+    await cpage.getByRole('heading', { name: 'Validation' }).waitFor();
+    const caseCard = cpage.locator('section').filter({ hasText: 'E2E-0001' });
+    await caseCard.waitFor();
+    await cpage.screenshot({ path: `${OUT}/11-validation-desktop.png`, fullPage: true });
+    await caseCard.getByRole('group', { name: /^Review / }).first().getByRole('button', { name: 'Verify' }).click();
+    await caseCard.getByRole('button', { name: 'Confirm verification' }).click();
+    await caseCard.getByRole('button', { name: 'Confirm verification' }).waitFor({ state: 'detached' });
+    await caseCard.getByRole('group', { name: /^Review / }).first().getByRole('button', { name: 'Return' }).click();
+    await caseCard.getByLabel('Feedback for the resident').fill('Add the chest x-ray reading, then resubmit.');
+    await caseCard.getByRole('button', { name: 'Return to resident' }).click();
+    await caseCard.getByRole('button', { name: 'Return to resident' }).waitFor({ state: 'detached' });
+    const procCard = cpage.locator('section').filter({ hasText: 'Endotracheal intubation' });
+    await procCard.getByRole('button', { name: 'Verify' }).click();
+    await procCard.getByRole('button', { name: 'Confirm verification' }).click();
+    await procCard.waitFor({ state: 'detached' });
+    const readCard = cpage.locator('section').filter({ hasText: 'Arterial Blood Gas' });
+    await readCard.getByRole('button', { name: 'Verify' }).click();
+    await readCard.getByLabel('Assessment (optional)').selectOption({ index: 4 });
+    await readCard.getByRole('button', { name: 'Confirm verification' }).click();
+    await readCard.waitFor({ state: 'detached' });
+    const linkStates = await must(admin.from('encounter_competency_links').select('status').eq('encounter_id', encs[0].id).order('id'), 'links after review');
+    check(linkStates.map((l) => l.status).join(',') === 'verified,returned,claimed', 'Consultant verifies one competency and returns another with feedback; the third stays pending');
+    const encAfter = await must(admin.from('resident_encounters').select('status').eq('id', encs[0].id).single(), 'encounter after review');
+    check(encAfter.status === 'partially_verified', 'The case becomes partly verified');
+    const procAfter = await must(admin.from('procedure_logs').select('status, verified_participation').eq('resident_id', resident.id).single(), 'procedure after review');
+    check(procAfter.status === 'verified' && procAfter.verified_participation === 'assisted', 'Procedure verified at the participation the consultant saw');
+    const readAfter = await must(admin.from('diagnostic_interpretations').select('id, status').eq('resident_id', resident.id).single(), 'reading after review');
+    const assess = await must(admin.from('consultant_assessments').select('id').eq('subject_id', readAfter.id), 'assessment');
+    check(readAfter.status === 'verified' && assess.length === 1, 'Test interpretation verified with an optional assessment');
+    await page.goto(`${APP}/`);
+    await page.getByText(/Returned: .*Add the chest x-ray reading/).waitFor();
+    check(true, 'The resident sees the returned item and the feedback on the dashboard');
+
+    // ── Phase 2: a resident schedules and documents a conference ──────────
+    await page.goto(`${APP}/conferences/new`);
+    await page.getByRole('heading', { name: 'Schedule conference' }).waitFor();
+    await page.getByLabel('Conference type').selectOption({ label: 'Case Conference' });
+    await page.getByLabel('Title', { exact: true }).fill('E2E demo case conference: fever and cough');
+    await page.getByLabel('Duty').selectOption('moderator');
+    await page.getByLabel('Person').selectOption({ label: 'Demo Consultant E2E' });
+    await page.getByRole('button', { name: 'Add duty' }).click();
+    await page.getByLabel('Duty').selectOption('reactor');
+    await page.getByLabel('Person').selectOption('external');
+    await page.getByLabel('Name', { exact: true }).fill('Dr. Demo Reactor');
+    await page.getByRole('button', { name: 'Add duty' }).click();
+    await page.screenshot({ path: `${OUT}/12-schedule-conference-phone.png`, fullPage: true });
+    await page.getByRole('button', { name: 'Schedule conference' }).click();
+    await page.waitForURL(/\/conferences\/view\/\?id=[0-9a-f-]{36}$/);
+    const confUrl = page.url();
+    const confId = new URL(confUrl).searchParams.get('id');
+    await page.getByLabel('Case presentation title').fill('Fever and cough in a demo adult');
+    await page.getByLabel('Primary case diagnosis').fill('Community-acquired pneumonia');
+    await page.getByLabel('Key learning points').fill('Demo learning points only.');
+    await page.getByRole('button', { name: 'Save documentation' }).click();
+    await page.getByText('Saved.').waitFor();
+    await page.getByLabel('File', { exact: true }).setInputFiles({ name: 'demo-slides.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n% demo file, no patient data\n%%EOF\n') });
+    await page.getByLabel(/I confirm this file has no patient names/).check();
+    await page.getByRole('button', { name: 'Upload file' }).click();
+    await page.getByText('demo-slides.pdf').waitFor();
+    await page.getByRole('button', { name: 'I attended' }).click();
+    await page.getByText('Reported, awaiting check').waitFor();
+    await page.getByRole('button', { name: 'Submit documentation for review' }).click();
+    await page.getByText('Submitted for review').first().waitFor();
+    await page.screenshot({ path: `${OUT}/13-conference-phone.png`, fullPage: true });
+    check((await overflow()) <= 1, 'Conference page fits the phone screen');
+    check(true, 'Resident schedules a conference, documents it, uploads a file, reports attendance and submits');
+
+    // Training Officer records attendance and approves
+    const office = await browser.newContext({ viewport: { width: 1280, height: 860 }, colorScheme: 'light' });
+    const opage = await office.newPage();
+    openPages.push(opage);
+    await signIn(opage, 'demo.officer.e2e@example.test');
+    await opage.goto(`${APP}/validation`);
+    await opage.getByRole('link', { name: /E2E demo case conference/ }).click();
+    await opage.waitForURL(confUrl);
+    const mark = opage.getByRole('group', { name: 'Attendance for Demo Resident E2E' });
+    await mark.getByRole('button', { name: 'Present' }).click();
+    await opage.getByText('1 present').waitFor();
+    await opage.getByRole('button', { name: 'Start review' }).click();
+    await opage.getByRole('button', { name: 'Approve conference record' }).click();
+    await opage.getByText('Approved', { exact: true }).first().waitFor();
+    await opage.screenshot({ path: `${OUT}/14-conference-approved-desktop.png`, fullPage: true });
+    const conf = await must(admin.from('conferences').select('status, conference_code').eq('id', confId).single(), 'conference');
+    const parts = await must(admin.from('conference_participants').select('name_snapshot').eq('conference_id', confId), 'participants');
+    const summary = await must(admin.rpc('resident_conference_summary', { p_resident: resident.id }), 'conference summary');
+    check(conf.status === 'approved' && parts.length === 3, `One official record (${conf.conference_code}) with presenter, moderator and reactor as separate duties`);
+    check(summary[0].attended === 1 && summary[0].presentations === 1, 'Resident record: one conference attended and one presentation, once approved');
+
+    // Private files (acceptance test 20)
+    const attRow = await must(admin.from('conference_attachments').select('storage_path').eq('conference_id', confId).single(), 'attachment');
+    const pub = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/conference-files/${attRow.storage_path}`);
+    check(pub.status >= 400, `Private file: the public address is refused (${pub.status})`);
+    const stranger = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+    const noLink = await stranger.storage.from('conference-files').createSignedUrl(attRow.storage_path, 60);
+    await stranger.auth.signInWithPassword({ email: 'demo.resident2.e2e@example.test', password: PASSWORD });
+    const otherLink = await stranger.storage.from('conference-files').createSignedUrl(attRow.storage_path, 60);
+    check(!!noLink.error && !!otherLink.error, 'Private file: no link for signed-out visitors or for a resident without a duty in the conference');
+    const ownLink = await anonClient.storage.from('conference-files').createSignedUrl(attRow.storage_path, 60);
+    const dl = ownLink.data ? await fetch(ownLink.data.signedUrl) : null;
+    check(dl?.status === 200 && (await dl.text()).startsWith('%PDF'), 'Private file: the presenter gets a short-lived link that works');
 
     // ── desktop and dark mode views of the resident dashboard ─────────────
     const dark = await browser.newContext({ viewport: { width: 1280, height: 860 }, colorScheme: 'dark' });

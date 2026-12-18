@@ -1,7 +1,12 @@
-import { ComingLater } from '@/components/ui';
+import { Suspense } from 'react';
+import { CalendarView } from './client';
 
 export const metadata = { title: 'Academic calendar' };
 
-export default function Page() {
-  return <ComingLater phase={2} title="Academic calendar">Monthly, weekly and list views of scheduled and completed conferences.</ComingLater>;
+export default function CalendarPage() {
+  return (
+    <Suspense>
+      <CalendarView />
+    </Suspense>
+  );
 }

@@ -110,3 +110,54 @@ export const TABLE_KIND_LABEL: Record<string, string> = {
   transfusion_topic: 'Transfusion medicine',
   rrt_option: 'Renal replacement therapy',
 };
+
+export const CONFERENCE_STATUS: Record<string, { label: string; tone: Tone }> = {
+  scheduled: { label: 'Scheduled', tone: 'info' },
+  draft_documentation: { label: 'Documentation in progress', tone: 'neutral' },
+  submitted: { label: 'Submitted for review', tone: 'info' },
+  under_review: { label: 'Under review', tone: 'warn' },
+  returned: { label: 'Returned for correction', tone: 'bad' },
+  approved: { label: 'Approved', tone: 'good' },
+  archived: { label: 'Archived', tone: 'neutral' },
+  rescheduled: { label: 'Rescheduled', tone: 'neutral' },
+  cancelled: { label: 'Cancelled', tone: 'neutral' },
+};
+
+export const ATTENDANCE_STATUS: Record<string, { label: string; tone: Tone }> = {
+  expected: { label: 'Not yet recorded', tone: 'neutral' },
+  unverified: { label: 'Reported, awaiting check', tone: 'info' },
+  present: { label: 'Present', tone: 'good' },
+  absent_excused: { label: 'Excused', tone: 'warn' },
+  absent_unexcused: { label: 'Absent', tone: 'bad' },
+  exempt: { label: 'Exempt', tone: 'neutral' },
+};
+
+/** Roles in the order the conference record lists them. */
+export const CONFERENCE_ROLES = [
+  ['primary_presenter', 'Primary presenter'],
+  ['co_presenter', 'Co-presenter'],
+  ['moderator', 'Moderator'],
+  ['reactor', 'Reactor'],
+  ['attending_of_case', 'Attending physician of the case'],
+  ['facilitator', 'Facilitator'],
+  ['discussant', 'Discussant'],
+  ['organizer', 'Organizer'],
+  ['other', 'Other'],
+] as const;
+export type ConferenceRole = (typeof CONFERENCE_ROLES)[number][0];
+
+export const ATTACHMENT_KINDS = [
+  ['slides', 'Slides'],
+  ['case_summary', 'Case summary'],
+  ['program', 'Program'],
+  ['attendance_sheet', 'Attendance sheet'],
+  ['evaluation_form', 'Evaluation form'],
+  ['other', 'Other'],
+] as const;
+
+export function formatTime(t: string | null | undefined): string {
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${suffix}`;
+}

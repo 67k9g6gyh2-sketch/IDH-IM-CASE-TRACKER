@@ -21,7 +21,8 @@ function addTarget(pathname: string): { href: string; label: string } | null {
   if (pathname.endsWith('/new') || pathname.endsWith('/edit') || pathname.startsWith('/settings') || pathname.startsWith('/admin')) return null;
   if (pathname.startsWith('/procedures')) return { href: '/procedures/new', label: 'Log procedure' };
   if (pathname.startsWith('/diagnostics')) return { href: '/diagnostics/new', label: 'Log test reading' };
-  if (pathname.startsWith('/conferences') || pathname.startsWith('/calendar')) return null; // Phase 2
+  if (pathname.startsWith('/conferences') || pathname.startsWith('/calendar')) return { href: '/conferences/new', label: 'Add conference' };
+  if (pathname.startsWith('/validation')) return null;
   return { href: '/cases/new', label: 'Log new case' };
 }
 

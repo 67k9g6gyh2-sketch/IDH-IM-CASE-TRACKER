@@ -56,7 +56,7 @@ const YL = ['', 'YL I', 'YL II', 'YL III'];
 
 function navFor(ctx: AppContext): { sidebar: NavItem[]; bottom: NavItem[] } {
   const resident = !!ctx.resident;
-  const reviewer = hasRole(ctx, 'consultant', 'training_officer', 'assistant_training_officer');
+  const reviewer = hasRole(ctx, 'consultant', 'training_officer', 'assistant_training_officer', 'system_admin');
   const program = isProgramReader(ctx);
   const chairman = hasRole(ctx, 'chairman');
   const admin = hasRole(ctx, 'system_admin');
@@ -69,14 +69,14 @@ function navFor(ctx: AppContext): { sidebar: NavItem[]; bottom: NavItem[] } {
       { href: '/diagnostics', label: 'Diagnostic Tests', icon: 'test' },
     );
   }
-  if (!admin || resident || reviewer || program || chairman) {
+  {
     sidebar.push(
-      { href: '/conferences', label: 'Conferences', icon: 'conference', phase: 2 },
-      { href: '/calendar', label: 'Academic Calendar', icon: 'calendar', phase: 2 },
+      { href: '/conferences', label: 'Conferences', icon: 'conference' },
+      { href: '/calendar', label: 'Academic Calendar', icon: 'calendar' },
     );
   }
   if (resident) sidebar.push({ href: '/competencies', label: 'Competencies', icon: 'target' });
-  if (reviewer || program) sidebar.push({ href: '/validation', label: 'Validation', icon: 'check', phase: 3 });
+  if (reviewer || program) sidebar.push({ href: '/validation', label: 'Validation', icon: 'check' });
   if (program || chairman) sidebar.push({ href: '/residents', label: 'Residents', icon: 'people', phase: 4 });
   if (admin) sidebar.push({ href: '/admin/users', label: 'Accounts', icon: 'people' });
   if (resident || program || chairman) sidebar.push({ href: '/reports', label: 'Reports', icon: 'report', phase: 4 });
